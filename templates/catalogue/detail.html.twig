@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.nom }} | TechShop{% endblock %}
+
+{% block body %}
+<main class="catalogue">
+    <p><a href="{{ path('catalogue') }}">← Retour au catalogue</a></p>
+
+    <article class="produit-detail">
+        {% if produit.imageUrl %}
+            <img
+                class="carte-image"
+                src="{{ produit.imageUrl }}"
+                alt="Image du produit {{ produit.nom }}"
+                referrerpolicy="no-referrer"
+            >
+        {% endif %}
+
+        <h1>{{ produit.nom }}</h1>
+        <p class="carte-prix">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
+        <p>{{ produit.description ?: 'Aucune description détaillée n’est disponible pour ce produit.' }}</p>
+
+        <p class="carte-stock" data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}">
+            {% if produit.quantite > 0 %}
+                {{ produit.quantite }} en stock
+            {% else %}
+                Rupture de stock
+            {% endif %}
+        </p>
+
+        {% if produit.quantite > 0 %}
+            <form method="post" action="{{ path('panier_ajouter', {id: produit.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                <button class="btn btn-primary" type="submit">Ajouter au panier</button>
+            </form>
+        {% endif %}
+    </article>
+</main>
+{% endblock %}

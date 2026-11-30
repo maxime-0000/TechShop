@@ -17,17 +17,20 @@
                 {% for produit in produits %}
                     <article class="carte">
                         {% if produit.imageUrl %}
-                            <img
-                                class="carte-image"
-                                src="{{ produit.imageUrl }}"
-                                alt="Image du produit {{ produit.nom }}"
-                                loading="lazy"
-                                referrerpolicy="no-referrer"
-                            >
+                            <a href="{{ path('produit_detail', {id: produit.id}) }}" aria-label="Voir la fiche de {{ produit.nom }}">
+                                <img
+                                    class="carte-image"
+                                    src="{{ produit.imageUrl }}"
+                                    alt="Image du produit {{ produit.nom }}"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"
+                                >
+                            </a>
                         {% endif %}
 
-                        <h2>{{ produit.nom }}</h2>
+                        <h2><a href="{{ path('produit_detail', {id: produit.id}) }}">{{ produit.nom }}</a></h2>
                         <p class="carte-description">{{ produit.description }}</p>
+                        <p><a href="{{ path('produit_detail', {id: produit.id}) }}">Voir la description détaillée</a></p>
                         <p class="carte-prix">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
 
                         <p class="carte-stock" data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}">
