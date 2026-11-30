@@ -6,7 +6,7 @@
     --bleu-electrique: #1025db;
     --bleu-lumineux: #39c6ef;
     --texte-secondaire: #c4d5ef;
-    --bordure: rgba(57, 198, 239, 0.20);
+    --bordure: rgba(57, 198, 239, 0.2);
 }
 
 * {
@@ -17,7 +17,7 @@ body {
     margin: 0;
     min-height: 100vh;
 
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     color: var(--blanc);
 
     background:
@@ -25,23 +25,14 @@ body {
             140deg,
             transparent 15%,
             rgba(16, 37, 219, 0.22) 15%,
-            rgba(16, 37, 219, 0.10) 32%,
+            rgba(16, 37, 219, 0.1) 32%,
             transparent 32%,
             transparent 40%,
             rgba(16, 37, 219, 0.12) 40%,
             transparent 55%
         ),
-        radial-gradient(
-            ellipse at 0% 45%,
-            #10138c 0%,
-            transparent 55%
-        ),
-        linear-gradient(
-            115deg,
-            #05083d 0%,
-            #080b30 45%,
-            #0c0c20 100%
-        );
+        radial-gradient(ellipse at 0% 45%, #10138c 0%, transparent 55%),
+        linear-gradient(115deg, #05083d 0%, #080b30 45%, #0c0c20 100%);
 
     background-attachment: fixed;
 }
@@ -126,7 +117,6 @@ body {
 }
 
 @media (min-width: 992px) {
-
     .site-header .nav-item:not(:last-child) {
         border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -233,11 +223,7 @@ body {
 
     padding: 15px 35px;
 
-    background: linear-gradient(
-        110deg,
-        #009ee8,
-        #3658f5
-    );
+    background: linear-gradient(110deg, #009ee8, #3658f5);
 
     color: var(--blanc);
 
@@ -273,7 +259,7 @@ body {
     transform: translateY(-3px);
 
     box-shadow:
-        0 0 15px rgba(57, 198, 239, 0.40),
+        0 0 15px rgba(57, 198, 239, 0.4),
         0 0 35px rgba(16, 37, 219, 0.45);
 }
 
@@ -312,7 +298,7 @@ body {
 
     aspect-ratio: 1;
 
-    background-image: url('/images/techshop-hologram.png');
+    background-image: url("/images/techshop-hologram.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -340,8 +326,8 @@ body {
 }
 
 @keyframes hologram-float {
-
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0);
     }
 
@@ -358,10 +344,10 @@ body {
     width: 42px;
     height: 42px;
 
-    background: rgba(8, 14, 101, 0.30);
+    background: rgba(8, 14, 101, 0.3);
     color: var(--blanc);
 
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
 
     cursor: pointer;
@@ -420,7 +406,7 @@ body {
 }
 
 .home .badge-success {
-    background: rgba(57, 198, 239, 0.10);
+    background: rgba(57, 198, 239, 0.1);
 
     color: var(--bleu-lumineux);
 
@@ -456,7 +442,7 @@ body {
     border: 1px solid var(--bordure);
     border-radius: 16px;
 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
     transition:
         transform 0.3s ease,
@@ -518,7 +504,6 @@ body {
 }
 
 @media (max-width: 991px) {
-
     .site-header .navbar {
         padding: 20px 25px;
     }
@@ -542,7 +527,6 @@ body {
 }
 
 @media (max-width: 767px) {
-
     body {
         background-attachment: scroll;
     }
@@ -618,7 +602,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .home *,
     .home *::before,
     .home *::after,
