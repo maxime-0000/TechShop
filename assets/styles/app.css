@@ -1,7 +1,3 @@
-/* ======================================== */
-/* CHARTE GRAPHIQUE TECHSHOP                 */
-/* ======================================== */
-
 :root {
     --blanc: #ffffff;
     --noir: #0c0c20;
@@ -16,10 +12,6 @@
 * {
     box-sizing: border-box;
 }
-
-/* ======================================== */
-/* ARRIERE-PLAN GENERAL                     */
-/* ======================================== */
 
 body {
     margin: 0;
@@ -133,8 +125,6 @@ body {
     color: var(--bleu-lumineux);
 }
 
-/* Separations entre les liens */
-
 @media (min-width: 992px) {
 
     .site-header .nav-item:not(:last-child) {
@@ -142,16 +132,10 @@ body {
     }
 }
 
-/* Menu mobile */
-
 .site-header .navbar-toggler {
     border-color: rgba(255, 255, 255, 0.4);
     border-radius: 6px;
 }
-
-/* ======================================== */
-/* PAGE D'ACCUEIL                           */
-/* ======================================== */
 
 .home {
     width: 100%;
@@ -159,10 +143,6 @@ body {
     margin: 0 auto;
     color: var(--blanc);
 }
-
-/* ======================================== */
-/* CARROUSEL                                */
-/* ======================================== */
 
 .product-carousel {
     position: relative;
@@ -197,10 +177,6 @@ body {
 .carousel-slide[hidden] {
     display: none;
 }
-
-/* ======================================== */
-/* TEXTES DU CARROUSEL                      */
-/* ======================================== */
 
 .carousel-copy {
     position: relative;
@@ -250,12 +226,9 @@ body {
     font-size: 0.95rem;
 }
 
-/* ======================================== */
-/* BOUTONS PRINCIPAUX                       */
-/* ======================================== */
-
 .home .btn-primary,
-.home .carousel-cta {
+.home .carousel-cta,
+.btn-panier {
     display: inline-block;
 
     padding: 15px 35px;
@@ -291,7 +264,9 @@ body {
 .home .btn-primary:hover,
 .home .btn-primary:focus,
 .home .carousel-cta:hover,
-.home .carousel-cta:focus {
+.home .carousel-cta:focus,
+.btn-panier:hover,
+.btn-panier:focus {
     color: var(--blanc);
     text-decoration: none;
 
@@ -301,10 +276,6 @@ body {
         0 0 15px rgba(57, 198, 239, 0.40),
         0 0 35px rgba(16, 37, 219, 0.45);
 }
-
-/* ======================================== */
-/* BOUTONS SECONDAIRES                      */
-/* ======================================== */
 
 .home .btn-outline-primary {
     padding: 10px 24px;
@@ -331,10 +302,6 @@ body {
 
     box-shadow: 0 0 20px rgba(57, 198, 239, 0.25);
 }
-
-/* ======================================== */
-/* ILLUSTRATION HOLOGRAPHIQUE               */
-/* ======================================== */
 
 .carousel-art {
     position: relative;
@@ -367,14 +334,10 @@ body {
     object-fit: contain;
 }
 
-/* Masquer l'ancienne lettre du produit */
-
 .carousel-art span,
 .carousel-art small {
     display: none;
 }
-
-/* Animation de flottement */
 
 @keyframes hologram-float {
 
@@ -386,10 +349,6 @@ body {
         transform: translateY(-12px);
     }
 }
-
-/* ======================================== */
-/* COMMANDES DU CARROUSEL                   */
-/* ======================================== */
 
 .carousel-arrow,
 .carousel-toggle {
@@ -460,10 +419,6 @@ body {
     font-size: 1rem;
 }
 
-/* ======================================== */
-/* INDICATEURS DE STOCK                     */
-/* ======================================== */
-
 .home .badge-success {
     background: rgba(57, 198, 239, 0.10);
 
@@ -481,10 +436,6 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 5px;
 }
-
-/* ======================================== */
-/* CARTES DE LA PAGE D'ACCUEIL              */
-/* ======================================== */
 
 .home-highlights {
     margin-bottom: 40px;
@@ -512,8 +463,6 @@ body {
         border-color 0.3s ease,
         box-shadow 0.3s ease;
 }
-
-/* Ligne lumineuse au-dessus des cartes */
 
 .home .card::before {
     content: "";
@@ -560,10 +509,6 @@ body {
     line-height: 1.8;
 }
 
-/* ======================================== */
-/* ACCESSIBILITE                            */
-/* ======================================== */
-
 .home a:focus-visible,
 .home button:focus-visible,
 .site-header a:focus-visible,
@@ -571,10 +516,6 @@ body {
     outline: 3px solid var(--bleu-lumineux);
     outline-offset: 4px;
 }
-
-/* ======================================== */
-/* RESPONSIVE TABLETTE                      */
-/* ======================================== */
 
 @media (max-width: 991px) {
 
@@ -599,10 +540,6 @@ body {
         font-size: 2.8rem;
     }
 }
-
-/* ======================================== */
-/* RESPONSIVE MOBILE                        */
-/* ======================================== */
 
 @media (max-width: 767px) {
 
@@ -680,10 +617,6 @@ body {
     }
 }
 
-/* ======================================== */
-/* REDUCTION DES ANIMATIONS                 */
-/* ======================================== */
-
 @media (prefers-reduced-motion: reduce) {
 
     .home *,
@@ -694,4 +627,8 @@ body {
         transition: none !important;
         scroll-behavior: auto !important;
     }
+}
+
+.btn-panier {
+    cursor: pointer;
 }
