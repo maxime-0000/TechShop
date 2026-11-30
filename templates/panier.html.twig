@@ -7,6 +7,14 @@
 
     <h1>Votre panier</h1>
 
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
     {% if produits is empty %}
 
         <p>Votre panier est vide pour le moment.</p>
@@ -18,6 +26,7 @@
                 <tr>
                     <th>Produit</th>
                     <th>Prix</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -25,13 +34,85 @@
                 {% for produit in produits %}
                     <tr>
                         <td>{{ produit.nom }}</td>
+
                         <td>{{ produit.prix|number_format(2, ',', ' ') }} €</td>
+
+                        <td>
+                            <div class="d-flex align-items-center">
+
+                                <form method="POST"
+                                      action="{{ path('panier_supprimer', {'id': produit.id}) }}"
+                                      class="mr-3">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('panier') }}">
+
+                                    <button type="submit" class="btn-panier">
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                                <form method="POST"
+                                      action="{{ path('panier_acheter_produit', {'id': produit.id}) }}"
+                                      onsubmit="return confirm('Voulez-vous acheter ce produit ?');">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('panier') }}">
+
+                                    <button type="submit" class="btn-panier">
+                                        Acheter
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
 
-        <h2>Total : {{ total|number_format(2, ',', ' ') }} €</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Total : {{ total|number_format(2, ',', ' ') }} €</h2>
+
+            <div class="d-flex align-items-center">
+
+                <form method="POST"
+                      action="{{ path('panier_vider') }}"
+                      onsubmit="return confirm('Voulez-vous vraiment vider votre panier ?');"
+                      class="mr-3">
+
+                    <input type="hidden"
+                           name="_token"
+                           value="{{ csrf_token('panier') }}">
+
+                    <button type="submit" class="btn-panier">
+                        Vider le panier
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="{{ path('panier_acheter') }}"
+                      onsubmit="return confirm('Voulez-vous acheter tous les produits du panier ?');">
+
+                    <input type="hidden"
+                           name="_token"
+                           value="{{ csrf_token('panier') }}">
+
+                    <button type="submit" class="btn-panier">
+                        Tout acheter
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     {% endif %}
 
