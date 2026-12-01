@@ -70,6 +70,10 @@ body {
     box-shadow: 0 8px 24px rgb(20 30 55 / 7%);
 }
 
+.navbar-nav ml-auto {
+    margin-left: auto;
+}
+
 .carte-image {
     display: block;
     width: 100%;
@@ -680,6 +684,7 @@ body {
     }
 }
 
+
 /* ======================================== */
 /* REDUCTION DES ANIMATIONS                 */
 /* ======================================== */
@@ -695,3 +700,5 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+
