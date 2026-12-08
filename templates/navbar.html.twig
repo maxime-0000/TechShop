@@ -25,31 +25,51 @@
         <div class="collapse navbar-collapse" id="navbarNav">
 
             <ul class="navbar-nav mr-auto">
-
+                
+                {% set route = app.request.attributes.get('_route') %}
+                
+                <nav class="navbar">
+                {% if route != 'accueil' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('accueil') }}">
+                        Accueil
+                    </a>
+                </li>
+                {% endif %}
+              
+                
+                {% if route != 'catalogue' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('catalogue') }}">
                         Catalogue
                     </a>
                 </li>
-
+                {% endif %}
+                
+                {% if route != 'panier' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('panier') }}">
                         Panier
                     </a>
                 </li>
-
-                <li class="nav-item">
+                {% endif %}
+                
+                {% if route != 'contact' %}
+               <li class="nav-item">
                     <a class="nav-link" href="{{ path('contact') }}">
                         Contact
                     </a>
                 </li>
+                {% endif %}
 
                 {% if is_granted('ROLE_ADMIN') %}
+                {% if route != 'app_statistique_index' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_statistique_index') }}">
                         Statistique
                     </a>
                 </li>
+                {% endif %}
                 {% endif %}
             
             </ul>
