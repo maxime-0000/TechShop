@@ -103,6 +103,79 @@ body {
     color: #8e2f2f;
 }
 
+.contact {
+    width: min(100% - 32px, 820px);
+    margin: 48px auto 72px;
+}
+
+.contact-intro {
+    margin-bottom: 28px;
+}
+
+.contact-intro h1,
+.contact-form-section h2 {
+    color: var(--blanc);
+}
+
+.contact-intro p {
+    color: var(--texte-secondaire);
+}
+
+.contact-intro a {
+    color: var(--bleu-lumineux);
+}
+
+.contact-form-section {
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.97);
+    color: #172033;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
+
+.contact-form-section h2 {
+    margin-bottom: 24px;
+    color: #172033;
+}
+
+.contact-form-field {
+    margin-bottom: 20px;
+}
+
+.contact-form-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 650;
+}
+
+.contact-form-field small {
+    display: block;
+    margin-top: 6px;
+    color: #5f687a;
+}
+
+.contact-form-field ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    color: #a12622;
+}
+
+.contact-alert {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #a3d9b1;
+    border-radius: 8px;
+    background: #eaf7ed;
+    color: #205b2d;
+}
+
+.contact-alert-error {
+    border-color: #e3a6a3;
+    background: #fceeee;
+    color: #8e2f2f;
+}
+
 .product-carousel {
     position: relative;
     width: 100%;
