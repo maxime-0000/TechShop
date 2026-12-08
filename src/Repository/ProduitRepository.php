@@ -27,6 +27,56 @@ class ProduitRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function rechercherProduits(
+    string $recherche = '',
+    ?int $categorieId = null,
+    ?float $prixMin = null,
+    ?float $prixMax = null,
+    bool $enStock = false,
+    string $tri = 'nom_asc',
+    ?int $marqueId = null
+): array {
+    $qb = $this->createQueryBuilder('p');
+
+    if ($recherche !== '') {
+        $qb->andWhere('p.nom LIKE :recherche')
+           ->setParameter('recherche', '%' . $recherche . '%');
+    }
+
+    if ($categorieId) {
+        $qb->andWhere('p.categorie = :categorie')
+           ->setParameter('categorie', $categorieId);
+    }
+
+    if ($marqueId) {
+        $qb->andWhere('p.marque = :marque')
+           ->setParameter('marque', $marqueId);
+    }
+
+    if ($prixMin !== null) {
+        $qb->andWhere('p.prix >= :prixMin')
+           ->setParameter('prixMin', $prixMin);
+    }
+
+    if ($prixMax !== null) {
+        $qb->andWhere('p.prix <= :prixMax')
+           ->setParameter('prixMax', $prixMax);
+    }
+
+    if ($enStock) {
+        $qb->andWhere('p.stock > 0');
+    }
+
+    match ($tri) {
+        'nom_desc'  => $qb->orderBy('p.nom', 'DESC'),
+        'prix_asc'  => $qb->orderBy('p.prix', 'ASC'),
+        'prix_desc' => $qb->orderBy('p.prix', 'DESC'),
+        default     => $qb->orderBy('p.nom', 'ASC'),
+    };
+
+    return $qb->getQuery()->getResult();
+}
+
 //    /**
 //     * @return Produit[] Returns an array of Produit objects
 //     */
