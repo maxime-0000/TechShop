@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Form\SearchType;
+use App\Form\RechercheType;
 
 #[Route('/statistique')]
 #[IsGranted('ROLE_ADMIN')]
@@ -20,7 +20,7 @@ final class StatistiqueController extends AbstractController
     #[Route(name: 'app_statistique_index', methods: ['GET'])]
     public function index(ProduitRepository $produitRepository, Request $request): Response
     {
-        $searchForm = $this->createForm(SearchType::class);
+        $searchForm = $this->createForm(RechercheType::class);
         $searchForm->handleRequest($request);
 
         $term = $searchForm->get('q')->getData();
