@@ -16,6 +16,20 @@ class ProduitRepository extends ServiceEntityRepository
         parent::__construct($registry, Produit::class);
     }
 
+    // src/Repository/StatistiqueRepository.php
+    public function searchByNom(?string $term): array
+    {
+        $qb = $this->createQueryBuilder('s')
+            ->orderBy('s.nom', 'ASC');
+
+        if ($term) {
+            $qb->andWhere('s.nom LIKE :term')
+            ->setParameter('term', '%' . $term . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
 //    /**
 //     * @return Produit[] Returns an array of Produit objects
 //     */

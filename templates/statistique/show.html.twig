@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.nom }}{% endblock %}
+
+{% block body %}
+    {% set etat = produit.quantite <= 0 ? 'out' : (produit.quantite <= 5 ? 'low' : 'ok') %}
+    {% set libelle = etat == 'out' ? 'Rupture' : (etat == 'low' ? 'Stock faible' : 'En stock') %}
+
+    <section class="stats">
+        <header class="stats-head">
+            <div>
+                <a class="stats-back" href="{{ path('app_statistique_index') }}">‹ Retour aux statistiques</a>
+                <h1 class="stats-title">{{ produit.nom }}</h1>
+                <p class="stats-sub"><span class="stats-pill" data-state="{{ etat }}">{{ libelle }}</span> Référence n° {{ produit.id }}</p>
+            </div>
+            <div class="stats-actions">
+                <a class="stats-btn" href="{{ path('app_statistique_edit', {'id': produit.id}) }}">Modifier</a>
+            </div>
+        </header>
+
+        <div class="stats-kpis">
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Prix unitaire</span>
+                <span class="stats-kpi-value">{{ produit.prix|number_format(2, ',', ' ') }} <small>€</small></span>
+            </div>
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Quantité en stock</span>
+                <span class="stats-kpi-value">{{ produit.quantite }}</span>
+            </div>
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Valeur du stock</span>
+                <span class="stats-kpi-value">{{ (produit.quantite * produit.prix)|number_format(2, ',', ' ') }} <small>€</small></span>
+            </div>
+        </div>
+
+        <div class="stats-columns">
+            <div class="stats-panel">
+                <h2 class="stats-panel-title">Description</h2>
+                <p class="stats-text">{{ produit.description ?: 'Aucune description.' }}</p>
+            </div>
+
+            <div class="stats-panel">
+                <h2 class="stats-panel-title">Visuel</h2>
+                {% if produit.imageUrl %}
+                    <img class="stats-image" src="{{ produit.imageUrl }}" alt="{{ produit.nom }}">
+                {% else %}
+                    <p class="stats-text">Aucune image renseignée.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="stats-panel stats-danger">
+            <div>
+                <h2 class="stats-panel-title">Supprimer ce produit</h2>
+                <p class="stats-text">Cette action est définitive.</p>
+            </div>
+            {{ include('statistique/_delete_form.html.twig') }}
+        </div>
+    </section>
+{% endblock %}

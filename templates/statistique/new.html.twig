@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau produit{% endblock %}
+
+{% block body %}
+    <section class="stats stats-narrow">
+        <header class="stats-head">
+            <div>
+                <a class="stats-back" href="{{ path('app_statistique_index') }}">‹ Retour aux statistiques</a>
+                <h1 class="stats-title">Nouveau produit</h1>
+                <p class="stats-sub">Il sera ajouté aux indicateurs de stock dès l’enregistrement.</p>
+            </div>
+        </header>
+
+        <div class="stats-panel stats-form">
+            {{ include('statistique/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+        </div>
+    </section>
+{% endblock %}
