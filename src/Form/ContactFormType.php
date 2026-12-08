@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Form;
+
+use App\Dto\ContactMessage;
+use App\Entity\Produit;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ContactFormType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('email', EmailType::class, [
+                'label' => 'Adresse e-mail',
+                'disabled' => $options['email_readonly'],
+                'attr' => ['class' => 'form-control', 'autocomplete' => 'email'],
+            ])
+            ->add('produit', EntityType::class, [
+                'class' => Produit::class,
+                'choice_label' => 'nom',
+                'placeholder' => 'Choisissez un produit (facultatif)',
+                'required' => false,
+                'label' => 'Produit concerné',
+                'attr' => ['class' => 'form-control'],
+            ])
+            ->add('probleme', ChoiceType::class, [
+                'choices' => [
+                    'Défaut technique' => 'Défaut technique',
+                    'Défaut visuel' => 'Défaut visuel',
+                    'Commande ou livraison' => 'Commande ou livraison',
+                    'Question sur un produit' => 'Question sur un produit',
+                    'Autre demande' => 'Autre demande',
+                ],
+                'placeholder' => 'Choisissez le type de demande',
+                'label' => 'Motif de votre demande',
+                'attr' => ['class' => 'form-control'],
+            ])
+            ->add('description', TextareaType::class, [
+                'label' => 'Description',
+                'attr' => [
+                    'class' => 'form-control',
+                    'rows' => 7,
+                    'maxlength' => 5000,
+                    'placeholder' => 'Décrivez précisément le problème rencontré ou votre demande.',
+                ],
+            ]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => ContactMessage::class,
+            'email_readonly' => false,
+        ]);
+        $resolver->setAllowedTypes('email_readonly', 'bool');
+    }
+}
