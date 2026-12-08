@@ -1,16 +1,133 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello StatistiqueController!{% endblock %}
+{% block title %}Statistiques produits{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    {# --- Calculs des indicateurs --- #}
+    {% set nb = 0 %}
+    {% set stock_total = 0 %}
+    {% set valeur = 0 %}
+    {% set somme_prix = 0 %}
+    {% set max_qte = 0 %}
+    {% set nb_rupture = 0 %}
+    {% set nb_faible = 0 %}
+    {% for p in produits %}
+        {% set nb = nb + 1 %}
+        {% set stock_total = stock_total + p.quantite %}
+        {% set valeur = valeur + (p.quantite * p.prix) %}
+        {% set somme_prix = somme_prix + p.prix %}
+        {% if p.quantite > max_qte %}{% set max_qte = p.quantite %}{% endif %}
+        {% if p.quantite <= 0 %}
+            {% set nb_rupture = nb_rupture + 1 %}
+        {% elseif p.quantite <= 5 %}
+            {% set nb_faible = nb_faible + 1 %}
+        {% endif %}
+    {% endfor %}
+    {% set nb_ok = nb - nb_rupture - nb_faible %}
+    {% set prix_moyen = nb > 0 ? somme_prix / nb : 0 %}
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <section class="stats">
+        <header class="stats-head">
+            <div>
+                <h1 class="stats-title">Statistiques produits</h1>
+                <p class="stats-sub">Stock, prix et valeur du catalogue</p>
+            </div>
+            <a class="stats-btn" href="{{ path('app_statistique_new') }}">Nouveau produit</a>
+        </header>
 
-    Page statistique que pour les admins.
-</div>
+        <div class="stats-kpis">
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Produits</span>
+                <span class="stats-kpi-value">{{ nb }}</span>
+            </div>
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Unités en stock</span>
+                <span class="stats-kpi-value">{{ stock_total|number_format(0, ',', ' ') }}</span>
+            </div>
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Valeur du stock</span>
+                <span class="stats-kpi-value">{{ valeur|number_format(2, ',', ' ') }} <small>€</small></span>
+            </div>
+            <div class="stats-kpi">
+                <span class="stats-kpi-label">Prix moyen</span>
+                <span class="stats-kpi-value">{{ prix_moyen|number_format(2, ',', ' ') }} <small>€</small></span>
+            </div>
+        </div>
+
+        {% if nb > 0 %}
+        <div class="stats-panel">
+            <h2 class="stats-panel-title">État des stocks</h2>
+            <div class="stats-split" role="img" aria-label="{{ nb_ok }} en stock, {{ nb_faible }} stock faible, {{ nb_rupture }} en rupture">
+                {% if nb_ok > 0 %}<span class="seg seg-ok" style="flex: {{ nb_ok }}"></span>{% endif %}
+                {% if nb_faible > 0 %}<span class="seg seg-low" style="flex: {{ nb_faible }}"></span>{% endif %}
+                {% if nb_rupture > 0 %}<span class="seg seg-out" style="flex: {{ nb_rupture }}"></span>{% endif %}
+            </div>
+            <ul class="stats-legend">
+                <li><i class="dot seg-ok"></i>En stock <b>{{ nb_ok }}</b></li>
+                <li><i class="dot seg-low"></i>Stock faible (5 ou moins) <b>{{ nb_faible }}</b></li>
+                <li><i class="dot seg-out"></i>Rupture <b>{{ nb_rupture }}</b></li>
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="stats-panel stats-search">
+            {{ form(search) }}
+        </div>
+
+        <div class="stats-panel stats-panel-flush">
+            <div class="stats-table-wrap">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Description</th>
+                            <th class="num">Prix</th>
+                            <th class="stock-col">Quantité</th>
+                            <th class="num">Valeur</th>
+                            <th><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for produit in produits %}
+                        {% set etat = produit.quantite <= 0 ? 'out' : (produit.quantite <= 5 ? 'low' : 'ok') %}
+                        {% set largeur = max_qte > 0 ? ((produit.quantite / max_qte) * 100)|round : 0 %}
+                        <tr>
+                            <td>
+                                <div class="stats-product">
+                                    {% if produit.imageUrl %}
+                                        <img class="stats-thumb" src="{{ produit.imageUrl }}" alt="" loading="lazy">
+                                    {% else %}
+                                        <span class="stats-thumb stats-thumb-empty"></span>
+                                    {% endif %}
+                                    <a href="{{ path('app_statistique_show', {'id': produit.id}) }}">{{ produit.nom }}</a>
+                                </div>
+                            </td>
+                            <td class="muted">
+                                {{ produit.description|length > 70 ? produit.description|slice(0, 70) ~ '…' : produit.description }}
+                            </td>
+                            <td class="num">{{ produit.prix|number_format(2, ',', ' ') }} €</td>
+                            <td class="stock-col">
+                                <div class="stats-bar" data-state="{{ etat }}">
+                                    <span class="stats-bar-fill" style="width: {{ largeur }}%"></span>
+                                </div>
+                                <span class="stats-bar-num">{{ produit.quantite }}</span>
+                            </td>
+                            <td class="num">{{ (produit.quantite * produit.prix)|number_format(2, ',', ' ') }} €</td>
+                            <td class="actions">
+                                <a href="{{ path('app_statistique_show', {'id': produit.id}) }}">Voir</a>
+                                <a href="{{ path('app_statistique_edit', {'id': produit.id}) }}">Modifier</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="stats-empty">
+                                Aucun produit pour l’instant. <a href="{{ path('app_statistique_new') }}">Ajoutez le premier</a> pour voir apparaître les statistiques.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 {% endblock %}

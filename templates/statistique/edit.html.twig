@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ produit.nom }}{% endblock %}
+
+{% block body %}
+    <section class="stats stats-narrow">
+        <header class="stats-head">
+            <div>
+                <a class="stats-back" href="{{ path('app_statistique_index') }}">‹ Retour aux statistiques</a>
+                <h1 class="stats-title">Modifier {{ produit.nom }}</h1>
+                <p class="stats-sub">Référence n° {{ produit.id }}</p>
+            </div>
+        </header>
+
+        <div class="stats-panel stats-form">
+            {{ include('statistique/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+        </div>
+
+        <div class="stats-panel stats-danger">
+            <div>
+                <h2 class="stats-panel-title">Supprimer ce produit</h2>
+                <p class="stats-text">Cette action est définitive.</p>
+            </div>
+            {{ include('statistique/_delete_form.html.twig') }}
+        </div>
+    </section>
+{% endblock %}
