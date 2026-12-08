@@ -1,0 +1,163 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Favoris | TechShop{% endblock %}
+
+{% block body %}
+<main class="catalogue">
+
+    <section class="catalogue-intro">
+
+        <h1>Mes favoris</h1>
+
+        <p>Retrouvez tous vos produits préférés.</p>
+
+    </section>
+
+    <div class="catalogue-raccourcis">
+
+        <a href="{{ path('catalogue') }}" class="btn-panier">
+            Retour au catalogue
+        </a>
+
+    </div>
+
+    {% if produits is empty %}
+
+        <div class="catalogue-vide">
+
+            <h2>Aucun favori</h2>
+
+            <p>Vous n'avez aucun produit dans vos favoris pour le moment.</p>
+
+        </div>
+
+    {% else %}
+
+        <div class="catalogue-grid">
+
+            {% for produit in produits %}
+
+                <article class="carte">
+
+                    <a
+                        class="carte-visuel"
+                        href="{{ path('produit_detail', {id: produit.id}) }}"
+                    >
+
+                        {% if produit.imageUrl %}
+
+                            <img
+                                class="carte-image"
+                                src="{{ produit.imageUrl }}"
+                                alt="{{ produit.nom }}"
+                                loading="lazy"
+                                referrerpolicy="no-referrer"
+                            >
+
+                        {% else %}
+
+                            <span>Image indisponible</span>
+
+                        {% endif %}
+
+                    </a>
+
+                    <span class="carte-categorie">
+                        {{ produit.categorie ? produit.categorie.nom : 'Non classé' }}
+                    </span>
+
+                    <span class="carte-marque">
+                        {{ produit.marque ? produit.marque.nom : 'Marque non renseignée' }}
+                    </span>
+
+                    <h3>
+                        <a href="{{ path('produit_detail', {id: produit.id}) }}">
+                            {{ produit.nom }}
+                        </a>
+                    </h3>
+
+                    <p class="carte-description">
+                        {{ produit.description }}
+                    </p>
+
+                    <div class="carte-bas">
+
+                        <p class="carte-prix">
+                            {{ produit.prix|number_format(2, ',', ' ') }} €
+                        </p>
+
+                        <p
+                            class="carte-stock"
+                            data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}"
+                        >
+
+                            {% if produit.quantite > 0 %}
+                                {{ produit.quantite }} en stock
+                            {% else %}
+                                Rupture de stock
+                            {% endif %}
+
+                        </p>
+
+                        {% if produit.quantite > 0 %}
+
+                            <form
+                                method="post"
+                                action="{{ path('panier_ajouter', {id: produit.id}) }}"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token('panier') }}"
+                                >
+
+                                <button class="btn-panier" type="submit">
+                                    Ajouter au panier
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <button class="btn-panier" type="button" disabled>
+                                Indisponible
+                            </button>
+
+                        {% endif %}
+
+                        <form
+                            method="post"
+                            action="{{ path('favoris_modifier', {id: produit.id}) }}"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="_token"
+                                value="{{ csrf_token('favoris') }}"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="origine"
+                                value="favoris"
+                            >
+
+                            <button class="btn-carte-action" type="submit">
+                                ♥ Retirer des favoris
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</main>
+{% endblock %}

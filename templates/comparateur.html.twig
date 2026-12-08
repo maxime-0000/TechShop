@@ -1,0 +1,258 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comparateur | TechShop{% endblock %}
+
+{% block body %}
+<main class="catalogue">
+
+    <section class="catalogue-intro">
+
+        <h1>Comparateur de produits</h1>
+
+        <p>Comparez jusqu'à trois produits pour faire le meilleur choix.</p>
+
+    </section>
+
+    <div class="catalogue-raccourcis">
+
+        <a href="{{ path('catalogue') }}" class="btn-panier">
+            Retour au catalogue
+        </a>
+
+        {% if produits is not empty %}
+
+            <form
+                method="post"
+                action="{{ path('comparateur_vider') }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('comparateur') }}"
+                >
+
+                <button class="btn-panier" type="submit">
+                    Vider le comparateur
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    {% if produits is empty %}
+
+        <div class="catalogue-vide">
+
+            <h2>Aucun produit sélectionné</h2>
+
+            <p>Ajoutez des produits depuis le catalogue pour les comparer.</p>
+
+        </div>
+
+    {% else %}
+
+        {% if produits|length == 1 %}
+
+            <p>Sélectionnez un autre produit pour commencer la comparaison.</p>
+
+        {% endif %}
+
+        <div class="table-responsive">
+
+            <table class="comparateur-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Caractéristiques</th>
+
+                        {% for produit in produits %}
+
+                            <th scope="col">
+
+                                {% if produit.imageUrl %}
+
+                                    <img
+                                        src="{{ produit.imageUrl }}"
+                                        alt="{{ produit.nom }}"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer"
+                                    >
+
+                                {% endif %}
+
+                                <a href="{{ path('produit_detail', {id: produit.id}) }}">
+                                    {{ produit.nom }}
+                                </a>
+
+                            </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <th scope="row">Marque</th>
+
+                        {% for produit in produits %}
+
+                            <td>
+                                {{ produit.marque ? produit.marque.nom : 'Non renseignée' }}
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Catégorie</th>
+
+                        {% for produit in produits %}
+
+                            <td>
+                                {{ produit.categorie ? produit.categorie.nom : 'Non classé' }}
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Prix</th>
+
+                        {% for produit in produits %}
+
+                            <td class="comparateur-prix">
+                                {{ produit.prix|number_format(2, ',', ' ') }} €
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Disponibilité</th>
+
+                        {% for produit in produits %}
+
+                            <td>
+
+                                <span
+                                    class="carte-stock"
+                                    data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}"
+                                >
+
+                                    {% if produit.quantite > 0 %}
+                                        {{ produit.quantite }} en stock
+                                    {% else %}
+                                        Rupture de stock
+                                    {% endif %}
+
+                                </span>
+
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Description</th>
+
+                        {% for produit in produits %}
+
+                            <td>
+                                {{ produit.description }}
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Actions</th>
+
+                        {% for produit in produits %}
+
+                            <td>
+
+                                {% if produit.quantite > 0 %}
+
+                                    <form
+                                        method="post"
+                                        action="{{ path('panier_ajouter', {id: produit.id}) }}"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('panier') }}"
+                                        >
+
+                                        <button class="btn-panier" type="submit">
+                                            Ajouter au panier
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <button class="btn-panier" type="button" disabled>
+                                        Indisponible
+                                    </button>
+
+                                {% endif %}
+
+                                <form
+                                    method="post"
+                                    action="{{ path('comparateur_modifier', {id: produit.id}) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('comparateur') }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="origine"
+                                        value="comparateur"
+                                    >
+
+                                    <button class="btn-carte-action" type="submit">
+                                        Retirer
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% endif %}
+
+</main>
+{% endblock %}
