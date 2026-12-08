@@ -16,7 +16,6 @@
 body {
     margin: 0;
     min-height: 100vh;
-
     font-family: "Segoe UI", Arial, sans-serif;
     color: var(--blanc);
 
@@ -49,11 +48,11 @@ body {
     padding: 24px;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 8px 24px rgb(20 30 55 / 7%);
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(20, 30, 55, 0.07);
 }
 
-.navbar-nav ml-auto {
+.navbar-nav.ml-auto {
     margin-left: auto;
 }
 
@@ -63,7 +62,7 @@ body {
     height: 190px;
     margin: -8px auto 18px;
     object-fit: contain;
-    background: #fff;
+    background: #ffffff;
 }
 
 .carte h2 {
@@ -104,26 +103,98 @@ body {
     color: #8e2f2f;
 }
 
+.contact {
+    width: min(100% - 32px, 820px);
+    margin: 48px auto 72px;
+}
+
+.contact-intro {
+    margin-bottom: 28px;
+}
+
+.contact-intro h1,
+.contact-form-section h2 {
+    color: var(--blanc);
+}
+
+.contact-intro p {
+    color: var(--texte-secondaire);
+}
+
+.contact-intro a {
+    color: var(--bleu-lumineux);
+}
+
+.contact-form-section {
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.97);
+    color: #172033;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
+
+.contact-form-section h2 {
+    margin-bottom: 24px;
+    color: #172033;
+}
+
+.contact-form-field {
+    margin-bottom: 20px;
+}
+
+.contact-form-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 650;
+}
+
+.contact-form-field small {
+    display: block;
+    margin-top: 6px;
+    color: #5f687a;
+}
+
+.contact-form-field ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    color: #a12622;
+}
+
+.contact-alert {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid #a3d9b1;
+    border-radius: 8px;
+    background: #eaf7ed;
+    color: #205b2d;
+}
+
+.contact-alert-error {
+    border-color: #e3a6a3;
+    background: #fceeee;
+    color: #8e2f2f;
+}
+
 .product-carousel {
     position: relative;
+    width: 100%;
+    margin: 0 auto 60px;
     padding: 8px 30px;
-
+    overflow: hidden;
+    background: transparent;
     color: var(--blanc);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     font-size: 1rem;
     font-weight: 500;
-
     transition: color 0.25s ease;
 }
 
 .site-header .navbar-nav .nav-link:hover,
 .site-header .navbar-nav .nav-link:focus {
     color: var(--bleu-lumineux);
-}
-
-@media (min-width: 992px) {
-    .site-header .nav-item:not(:last-child) {
-        border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
 }
 
 .site-header .navbar-toggler {
@@ -138,33 +209,18 @@ body {
     color: var(--blanc);
 }
 
-.product-carousel {
-    position: relative;
-    width: 100%;
-    margin: 0 auto 60px;
-    overflow: hidden;
-
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-}
-
 .carousel-slides {
     width: 100%;
 }
 
 .carousel-slide {
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     min-height: 620px;
     padding: 60px 65px 90px;
     gap: 30px;
-
     background: transparent;
 }
 
@@ -175,39 +231,45 @@ body {
 .carousel-copy {
     position: relative;
     z-index: 2;
-
     flex: 1;
     min-width: 0;
     max-width: 600px;
+    padding: 24px 28px;
+}
+
+.carousel-copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: rgba(5, 9, 35, 0.58);
+    backdrop-filter: blur(12px);
+    content: "";
+    pointer-events: none;
 }
 
 .carousel-eyebrow {
     margin-bottom: 25px;
-
     color: var(--texte-secondaire);
     font-size: 0.85rem;
     font-weight: 600;
-
     text-transform: uppercase;
     letter-spacing: 3px;
 }
 
 .carousel-copy h1 {
     margin: 0 0 25px;
-
     color: var(--bleu-lumineux);
-
     font-size: clamp(2.8rem, 5vw, 4.8rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: 1px;
-
     overflow-wrap: break-word;
 }
 
 .carousel-description {
     margin-bottom: 20px;
-
     color: var(--texte-secondaire);
     font-size: 1.15rem;
     line-height: 1.8;
@@ -215,7 +277,6 @@ body {
 
 .carousel-stock {
     margin-top: 15px;
-
     color: var(--blanc);
     font-size: 0.95rem;
 }
@@ -224,22 +285,16 @@ body {
 .home .carousel-cta,
 .btn-panier {
     display: inline-block;
-
     padding: 15px 35px;
-
     background: linear-gradient(110deg, #009ee8, #3658f5);
-
     color: var(--blanc);
-
     border: none;
     border-radius: 50px;
-
     font-size: 0.95rem;
     font-weight: 700;
-
     text-transform: uppercase;
     letter-spacing: 1px;
-
+    cursor: pointer;
     box-shadow: 0 5px 25px rgba(16, 37, 219, 0.35);
 
     transition:
@@ -259,7 +314,6 @@ body {
 .btn-panier:focus {
     color: var(--blanc);
     text-decoration: none;
-
     transform: translateY(-3px);
 
     box-shadow:
@@ -267,15 +321,20 @@ body {
         0 0 35px rgba(16, 37, 219, 0.45);
 }
 
+.btn-panier:disabled {
+    background: #e5e7eb;
+    color: #5f687a;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
 .home .btn-outline-primary {
     padding: 10px 24px;
-
     color: var(--bleu-lumineux);
     background: transparent;
-
     border: 1px solid var(--bleu-lumineux);
     border-radius: 50px;
-
     font-weight: 600;
 
     transition:
@@ -289,26 +348,21 @@ body {
     color: var(--noir);
     background: var(--bleu-lumineux);
     border-color: var(--bleu-lumineux);
-
     box-shadow: 0 0 20px rgba(57, 198, 239, 0.25);
 }
 
 .carousel-art {
     position: relative;
-
     flex: 0 0 48%;
     width: 48%;
     min-width: 0;
-
+    pointer-events: none;
     aspect-ratio: 1;
-
     background-image: url("/images/techshop-hologram.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-
     mix-blend-mode: screen;
-
     animation: hologram-float 6s ease-in-out infinite;
 }
 
@@ -344,16 +398,12 @@ body {
 .carousel-toggle {
     display: grid;
     place-items: center;
-
     width: 42px;
     height: 42px;
-
     background: rgba(8, 14, 101, 0.3);
     color: var(--blanc);
-
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-
     cursor: pointer;
 
     transition:
@@ -365,17 +415,14 @@ body {
 .carousel-toggle:hover {
     background: var(--bleu-electrique);
     color: var(--blanc);
-
     box-shadow: 0 0 20px rgba(16, 37, 219, 0.45);
 }
 
 .carousel-arrow {
     position: absolute;
-    z-index: 3;
+    z-index: 10;
     top: 50%;
-
     transform: translateY(-50%);
-
     font-size: 2rem;
     line-height: 1;
 }
@@ -391,14 +438,11 @@ body {
 .carousel-status {
     position: absolute;
     z-index: 3;
-
     right: 25px;
     bottom: 20px;
-
     display: flex;
     align-items: center;
     gap: 12px;
-
     color: var(--texte-secondaire);
     font-size: 0.9rem;
 }
@@ -411,18 +455,14 @@ body {
 
 .home .badge-success {
     background: rgba(57, 198, 239, 0.1);
-
     color: var(--bleu-lumineux);
-
     border: 1px solid var(--bordure);
     border-radius: 5px;
 }
 
 .home .badge-danger {
     background: rgba(255, 255, 255, 0.08);
-
     color: var(--blanc);
-
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 5px;
 }
@@ -442,10 +482,8 @@ body {
     );
 
     color: var(--blanc);
-
     border: 1px solid var(--bordure);
     border-radius: 16px;
-
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
     transition:
@@ -456,11 +494,9 @@ body {
 
 .home .card::before {
     content: "";
-
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 3px;
 
@@ -473,7 +509,6 @@ body {
 
 .home .card:hover {
     transform: translateY(-6px);
-
     border-color: var(--bleu-lumineux);
 
     box-shadow:
@@ -487,9 +522,7 @@ body {
 
 .home .card-title {
     margin-bottom: 18px;
-
     color: var(--bleu-lumineux);
-
     font-size: 1.4rem;
     font-weight: 700;
 }
@@ -502,9 +535,393 @@ body {
 .home a:focus-visible,
 .home button:focus-visible,
 .site-header a:focus-visible,
-.site-header button:focus-visible {
+.site-header button:focus-visible,
+.catalogue a:focus-visible,
+.catalogue button:focus-visible {
     outline: 3px solid var(--bleu-lumineux);
     outline-offset: 4px;
+}
+
+.catalogue {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+.catalogue-intro {
+    margin-bottom: 32px;
+}
+
+.catalogue-intro h1 {
+    color: var(--bleu-lumineux);
+    font-weight: 800;
+}
+
+.catalogue-intro p {
+    color: var(--texte-secondaire);
+}
+
+.catalogue-raccourcis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.catalogue-raccourcis form {
+    margin: 0;
+}
+
+.catalogue-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.categorie-btn {
+    padding: 12px 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 50px;
+    color: var(--blanc);
+    background: rgba(8, 14, 101, 0.45);
+    font-weight: 600;
+}
+
+.categorie-btn:hover,
+.categorie-btn.active {
+    color: var(--blanc);
+    text-decoration: none;
+    background: linear-gradient(110deg, #009ee8, #3658f5);
+}
+
+.catalogue-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.catalogue-entete h2 {
+    font-size: 1.65rem;
+    margin: 0;
+}
+
+.catalogue-compteur {
+    color: var(--texte-secondaire);
+}
+
+.catalogue .catalogue-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.catalogue .carte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: #172033;
+    padding: 22px;
+}
+
+.carte-visuel {
+    display: grid;
+    place-items: center;
+    height: 210px;
+    color: #5f687a;
+}
+
+.catalogue .carte-image {
+    height: 190px;
+    margin: 0;
+}
+
+.carte-categorie {
+    color: #52617b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.carte-marque {
+    color: #1025db;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.catalogue .carte h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.catalogue .carte h3 a {
+    color: #172033;
+}
+
+.catalogue .carte-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 4.5em;
+    margin-bottom: 12px;
+}
+
+.carte-detail {
+    color: #1025db;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.carte-bas {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.carte-bas .carte-prix {
+    margin: 0;
+}
+
+.carte-bas form,
+.carte-bas .btn-panier {
+    width: 100%;
+}
+
+.carte-bas .btn-panier {
+    padding: 13px 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+.carte-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.carte-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.btn-carte-action {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #3658f5;
+    border-radius: 50px;
+    background: transparent;
+    color: #1025db;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.btn-carte-action:hover,
+.btn-carte-action[aria-pressed="true"] {
+    background: #3658f5;
+    color: var(--blanc);
+}
+
+.catalogue-vide {
+    padding: 32px;
+    text-align: center;
+}
+
+.catalogue-filtres {
+    padding: 26px;
+    margin: 0 0 36px;
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background: rgba(8, 14, 101, 0.25);
+}
+
+.catalogue-filtres label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texte-secondaire);
+    font-weight: 600;
+}
+
+.catalogue-recherche {
+    margin-bottom: 22px;
+}
+
+.catalogue-filtres input:not([type="checkbox"]),
+.catalogue-filtres select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #52617b;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font: inherit;
+}
+
+.catalogue-filtres-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+.filtre-champ {
+    min-width: 0;
+}
+
+.filtre-disponibilite label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.filtre-disponibilite input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #3658f5;
+}
+
+.catalogue-filtres-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.btn-reinitialiser {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid var(--bleu-lumineux);
+    border-radius: 50px;
+    color: var(--bleu-lumineux);
+    font-weight: 600;
+}
+
+.btn-reinitialiser:hover {
+    background: var(--bleu-lumineux);
+    color: var(--noir);
+    text-decoration: none;
+}
+
+.catalogue-filtres input:focus-visible,
+.catalogue-filtres select:focus-visible {
+    outline: 3px solid var(--bleu-lumineux);
+    outline-offset: 3px;
+}
+
+.catalogue-erreurs {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #fceeee;
+    color: #8e2f2f;
+}
+
+.catalogue-erreurs p {
+    margin: 0;
+}
+
+.catalogue-erreurs p + p {
+    margin-top: 8px;
+}
+
+.comparateur-table {
+    width: 100%;
+    min-width: 600px;
+    margin: 30px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    color: #172033;
+}
+
+.comparateur-table th,
+.comparateur-table td {
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.comparateur-table thead th {
+    text-align: center;
+}
+
+.comparateur-table tbody th {
+    background: #f0f4ff;
+    font-weight: 700;
+}
+
+.comparateur-table tbody td {
+    line-height: 1.6;
+}
+
+.comparateur-table th img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin: 0 0 15px;
+}
+
+.comparateur-table th a {
+    color: #172033;
+}
+
+.comparateur-prix {
+    color: #1025db;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.comparateur-table form {
+    margin: 10px 0;
+}
+
+.comparateur-table button {
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+}
+
+@media (min-width: 992px) {
+    .site-header .nav-item:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+}
+
+@media (max-width: 1199px) {
+    .catalogue .catalogue-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .catalogue-filtres-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 991px) {
@@ -527,6 +944,14 @@ body {
 
     .carousel-copy h1 {
         font-size: 2.8rem;
+    }
+
+    .catalogue .catalogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogue-filtres-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -551,7 +976,6 @@ body {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-
         min-height: 600px;
         padding: 30px 35px 65px;
         gap: 25px;
@@ -560,6 +984,7 @@ body {
     .carousel-copy {
         flex: none;
         width: 100%;
+        padding: 20px;
     }
 
     .carousel-copy h1 {
@@ -603,6 +1028,11 @@ body {
     .home .card-body {
         padding: 24px;
     }
+
+    .comparateur-table th,
+    .comparateur-table td {
+        padding: 16px;
+    }
 }
 
 /* ======================================== */
@@ -613,7 +1043,10 @@ body {
     .home *,
     .home *::before,
     .home *::after,
-    .site-header * {
+    .site-header *,
+    .catalogue *,
+    .catalogue *::before,
+    .catalogue *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;

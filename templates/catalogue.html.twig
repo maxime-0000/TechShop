@@ -4,20 +4,257 @@
 
 {% block body %}
 <main class="catalogue">
+
     <section class="catalogue-intro">
         <h1>Le catalogue TechShop</h1>
-        <p>Découvrez une sélection de produits high-tech pour vous accompagner au quotidien. Que vous cherchiez un nouvel appareil, un accessoire pratique ou une idée cadeau, trouvez l’équipement qui vous correspond.</p>
-        <p>Prenez le temps de comparer les caractéristiques et choisissez en toute simplicité. Notre équipe reste à votre écoute pour vous aider à faire le bon choix.</p>
+        <p>Découvrez notre sélection de produits high-tech et trouvez l'équipement qui vous correspond.</p>
     </section>
-    <section aria-label="Produits du catalogue">
+
+    {% set filtres = {
+        recherche: recherche,
+        prixMin: prixMin,
+        prixMax: prixMax,
+        enStock: enStock ? 1 : 0,
+        tri: tri,
+        marque: marqueActive ? marqueActive.id : 0
+    } %}
+
+    <div class="catalogue-raccourcis">
+
+        <a href="{{ path('favoris') }}" class="btn-panier">
+            Mes favoris ({{ favoris|length }})
+        </a>
+
+        <a href="{{ path('comparateur') }}" class="btn-panier">
+            Comparateur ({{ comparateur|length }}/3)
+        </a>
+
+    </div>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <nav class="catalogue-categories" aria-label="Catégories du catalogue">
+
+        <a
+            href="{{ path('catalogue', filtres) }}"
+            class="categorie-btn {{ categorieActive is null ? 'active' : '' }}"
+            {% if categorieActive is null %}aria-current="page"{% endif %}
+        >
+            Tous les produits
+        </a>
+
+        {% for categorie in categories %}
+            <a
+                href="{{ path('catalogue', filtres|merge({categorie: categorie.id})) }}"
+                class="categorie-btn {{ categorieActive and categorieActive.id == categorie.id ? 'active' : '' }}"
+                {% if categorieActive and categorieActive.id == categorie.id %}
+                    aria-current="page"
+                {% endif %}
+            >
+                {{ categorie.nom }}
+            </a>
+        {% endfor %}
+
+    </nav>
+
+    <form
+        class="catalogue-filtres"
+        method="get"
+        action="{{ path('catalogue') }}"
+        aria-label="Recherche et filtres du catalogue"
+    >
+        {% if categorieActive %}
+            <input type="hidden" name="categorie" value="{{ categorieActive.id }}">
+        {% endif %}
+
+        <div class="catalogue-recherche">
+
+            <label for="recherche">Rechercher un produit</label>
+
+            <input
+                type="search"
+                id="recherche"
+                name="recherche"
+                value="{{ recherche }}"
+                placeholder="iPhone, Samsung, Logitech..."
+            >
+
+        </div>
+
+        <div class="catalogue-filtres-grid">
+
+            <div class="filtre-champ">
+
+                <label for="marque">Marque</label>
+
+                <select id="marque" name="marque">
+
+                    <option value="0">Toutes les marques</option>
+
+                    {% for marque in marques %}
+                        <option
+                            value="{{ marque.id }}"
+                            {{ marqueActive and marqueActive.id == marque.id ? 'selected' : '' }}
+                        >
+                            {{ marque.nom }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="filtre-champ">
+
+                <label for="prixMin">Prix minimum (€)</label>
+
+                <input
+                    type="number"
+                    id="prixMin"
+                    name="prixMin"
+                    min="0"
+                    step="0.01"
+                    value="{{ prixMin }}"
+                    placeholder="0"
+                >
+
+            </div>
+
+            <div class="filtre-champ">
+
+                <label for="prixMax">Prix maximum (€)</label>
+
+                <input
+                    type="number"
+                    id="prixMax"
+                    name="prixMax"
+                    min="0"
+                    step="0.01"
+                    value="{{ prixMax }}"
+                    placeholder="Sans limite"
+                >
+
+            </div>
+
+            <div class="filtre-champ">
+
+                <label for="tri">Trier par</label>
+
+                <select id="tri" name="tri">
+
+                    <option value="nom_asc" {{ tri == 'nom_asc' ? 'selected' : '' }}>
+                        Nom : A à Z
+                    </option>
+
+                    <option value="nom_desc" {{ tri == 'nom_desc' ? 'selected' : '' }}>
+                        Nom : Z à A
+                    </option>
+
+                    <option value="prix_asc" {{ tri == 'prix_asc' ? 'selected' : '' }}>
+                        Prix croissant
+                    </option>
+
+                    <option value="prix_desc" {{ tri == 'prix_desc' ? 'selected' : '' }}>
+                        Prix décroissant
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filtre-disponibilite">
+
+                <label for="enStock">
+
+                    <input
+                        type="checkbox"
+                        id="enStock"
+                        name="enStock"
+                        value="1"
+                        {{ enStock ? 'checked' : '' }}
+                    >
+
+                    En stock uniquement
+
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="catalogue-filtres-actions">
+
+            <button type="submit" class="btn-panier">
+                Appliquer les filtres
+            </button>
+
+            <a href="{{ path('catalogue') }}" class="btn-reinitialiser">
+                Réinitialiser les filtres
+            </a>
+
+        </div>
+
+        {% if erreurs is not empty %}
+            <div class="catalogue-erreurs" role="alert">
+                {% for erreur in erreurs %}
+                    <p>{{ erreur }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </form>
+
+    <section aria-labelledby="catalogue-titre">
+
+        <div class="catalogue-entete">
+
+            <h2 id="catalogue-titre">
+                {{ categorieActive ? categorieActive.nom : 'Tous les produits' }}
+            </h2>
+
+            <span class="catalogue-compteur">
+                {{ produits|length }}
+                {{ produits|length > 1 ? 'produits trouvés' : 'produit trouvé' }}
+            </span>
+
+        </div>
+
         {% if produits is empty %}
-            <p>Aucun produit n’est disponible pour le moment.</p>
+
+            <div class="catalogue-vide">
+
+                <h3>Aucun résultat</h3>
+
+                <p>Aucun produit ne correspond à vos critères de recherche.</p>
+
+                <a href="{{ path('catalogue') }}" class="btn-panier">
+                    Voir tous les produits
+                </a>
+
+            </div>
+
         {% else %}
+
             <div class="catalogue-grid">
+
                 {% for produit in produits %}
+
                     <article class="carte">
-                        {% if produit.imageUrl %}
-                            <a href="{{ path('produit_detail', {id: produit.id}) }}" aria-label="Voir la fiche de {{ produit.nom }}">
+
+                        <a
+                            class="carte-visuel"
+                            href="{{ path('produit_detail', {id: produit.id}) }}"
+                            aria-label="Voir la fiche de {{ produit.nom }}"
+                        >
+
+                            {% if produit.imageUrl %}
+
                                 <img
                                     class="carte-image"
                                     src="{{ produit.imageUrl }}"
@@ -25,32 +262,159 @@
                                     loading="lazy"
                                     referrerpolicy="no-referrer"
                                 >
-                            </a>
-                        {% endif %}
 
-                        <h2><a href="{{ path('produit_detail', {id: produit.id}) }}">{{ produit.nom }}</a></h2>
-                        <p class="carte-description">{{ produit.description }}</p>
-                        <p><a href="{{ path('produit_detail', {id: produit.id}) }}">Voir la description détaillée</a></p>
-                        <p class="carte-prix">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
-
-                        <p class="carte-stock" data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}">
-                            {% if produit.quantite > 0 %}
-                                {{ produit.quantite }} en stock
                             {% else %}
-                                Rupture de stock
+
+                                <span>Image indisponible</span>
+
                             {% endif %}
+
+                        </a>
+
+                        <span class="carte-categorie">
+                            {{ produit.categorie ? produit.categorie.nom : 'Non classé' }}
+                        </span>
+
+                        <span class="carte-marque">
+                            {{ produit.marque ? produit.marque.nom : 'Marque non renseignée' }}
+                        </span>
+
+                        <h3>
+                            <a href="{{ path('produit_detail', {id: produit.id}) }}">
+                                {{ produit.nom }}
+                            </a>
+                        </h3>
+
+                        <p class="carte-description">
+                            {{ produit.description }}
                         </p>
 
-                        {% if produit.quantite > 0 %}
-                            <form method="post" action="{{ path('panier_ajouter', {id: produit.id}) }}">
-                                <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
-                                <button class="btn btn-primary" type="submit">Ajouter au panier</button>
-                            </form>
-                        {% endif %}
+                        <a
+                            class="carte-detail"
+                            href="{{ path('produit_detail', {id: produit.id}) }}"
+                        >
+                            Voir la description détaillée
+                        </a>
+
+                        <div class="carte-bas">
+
+                            <p class="carte-prix">
+                                {{ produit.prix|number_format(2, ',', ' ') }} €
+                            </p>
+
+                            <p
+                                class="carte-stock"
+                                data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}"
+                            >
+
+                                {% if produit.quantite > 0 %}
+                                    {{ produit.quantite }} en stock
+                                {% else %}
+                                    Rupture de stock
+                                {% endif %}
+
+                            </p>
+
+                            {% if produit.quantite > 0 %}
+
+                                <form
+                                    method="post"
+                                    action="{{ path('panier_ajouter', {id: produit.id}) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('panier') }}"
+                                    >
+
+                                    <button class="btn-panier" type="submit">
+                                        Ajouter au panier
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <button class="btn-panier" type="button" disabled>
+                                    Indisponible
+                                </button>
+
+                            {% endif %}
+
+                            <div class="carte-actions">
+
+                                <form
+                                    method="post"
+                                    action="{{ path('favoris_modifier', {id: produit.id}) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('favoris') }}"
+                                    >
+
+                                    {% for cle, valeur in filtres|merge({categorie: categorieActive ? categorieActive.id : 0}) %}
+                                        <input
+                                            type="hidden"
+                                            name="filtres[{{ cle }}]"
+                                            value="{{ valeur }}"
+                                        >
+                                    {% endfor %}
+
+                                    <button
+                                        class="btn-carte-action"
+                                        type="submit"
+                                        aria-pressed="{{ produit.id in favoris ? 'true' : 'false' }}"
+                                    >
+                                        {{ produit.id in favoris ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris' }}
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    method="post"
+                                    action="{{ path('comparateur_modifier', {id: produit.id}) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('comparateur') }}"
+                                    >
+
+                                    {% for cle, valeur in filtres|merge({categorie: categorieActive ? categorieActive.id : 0}) %}
+                                        <input
+                                            type="hidden"
+                                            name="filtres[{{ cle }}]"
+                                            value="{{ valeur }}"
+                                        >
+                                    {% endfor %}
+
+                                    <button
+                                        class="btn-carte-action"
+                                        type="submit"
+                                        aria-pressed="{{ produit.id in comparateur ? 'true' : 'false' }}"
+                                    >
+                                        {{ produit.id in comparateur ? 'Retirer du comparateur' : 'Comparer' }}
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
                     </article>
+
                 {% endfor %}
+
             </div>
+
         {% endif %}
+
     </section>
+
 </main>
 {% endblock %}

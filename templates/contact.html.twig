@@ -7,7 +7,54 @@
 <main class="contact">
     <section class="contact-intro">
         <h1>Nous contacter</h1>
-        <p>Vous avez des questions ou besoin d'aide ? Notre équipe est là pour vous accompagner .</p>
+        <p>Signalez un problème ou posez votre question. Notre équipe vous répondra par e-mail.</p>
+        <p>Votre demande sera envoyée à <a href="mailto:techshop@chartres.sportludique.fr">techshop@chartres.sportludique.fr</a>.</p>
+    </section>
+
+    {% for message in app.flashes('success') %}
+        <div class="contact-alert" role="status">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="contact-alert contact-alert-error" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <section class="contact-form-section" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">Formulaire de contact</h2>
+
+        {{ form_start(contactForm, {attr: {class: 'contact-form'}}) }}
+            {{ form_errors(contactForm) }}
+
+            <div class="contact-form-field">
+                {{ form_label(contactForm.email) }}
+                {{ form_widget(contactForm.email) }}
+                {{ form_errors(contactForm.email) }}
+                {% if app.user %}
+                    <small>L’adresse e-mail de votre compte sera utilisée pour vous répondre.</small>
+                {% else %}
+                    <small>Indiquez une adresse e-mail à laquelle nous pouvons vous répondre.</small>
+                {% endif %}
+            </div>
+
+            <div class="contact-form-field">
+                {{ form_label(contactForm.produit) }}
+                {{ form_widget(contactForm.produit) }}
+                {{ form_errors(contactForm.produit) }}
+            </div>
+
+            <div class="contact-form-field">
+                {{ form_label(contactForm.probleme) }}
+                {{ form_widget(contactForm.probleme) }}
+                {{ form_errors(contactForm.probleme) }}
+            </div>
+
+            <div class="contact-form-field">
+                {{ form_label(contactForm.description) }}
+                {{ form_widget(contactForm.description) }}
+                {{ form_errors(contactForm.description) }}
+            </div>
+
+            <button class="btn btn-primary" type="submit">Envoyer le message</button>
+        {{ form_end(contactForm) }}
     </section>
 </main>
 {% endblock %}
