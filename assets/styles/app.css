@@ -161,6 +161,19 @@ body {
     flex: 1;
     min-width: 0;
     max-width: 600px;
+    padding: 24px 28px;
+}
+
+.carousel-copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: rgba(5, 9, 35, 0.58);
+    backdrop-filter: blur(12px);
+    content: "";
+    pointer-events: none;
 }
 
 .carousel-eyebrow {
@@ -270,6 +283,7 @@ body {
     flex: 0 0 48%;
     width: 48%;
     min-width: 0;
+    pointer-events: none;
     aspect-ratio: 1;
     background-image: url("/images/techshop-hologram.png");
     background-size: contain;
@@ -333,7 +347,7 @@ body {
 
 .carousel-arrow {
     position: absolute;
-    z-index: 3;
+    z-index: 10;
     top: 50%;
     transform: translateY(-50%);
     font-size: 2rem;
@@ -897,6 +911,7 @@ body {
     .carousel-copy {
         flex: none;
         width: 100%;
+        padding: 20px;
     }
 
     .carousel-copy h1 {
