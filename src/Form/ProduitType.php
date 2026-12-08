@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Produit;
+use App\Entity\Marque;
+use App\Entity\Categorie;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -22,6 +24,16 @@ class ProduitType extends AbstractType
             ])
             ->add('save', SubmitType::class, [
                 'attr' => ['class' => 'save'],
+            ])
+            ->add('marque', null, [
+                'class' => Marque::class,
+                'choice_label' => 'nom',
+                'label' => 'Marque',
+            ])
+            ->add('categorie', null, [
+                'class' => Categorie::class,
+                'choice_label' => 'nom',
+                'label' => 'Categorie',
             ])
             ->add('nom')
             ->add('quantite')
