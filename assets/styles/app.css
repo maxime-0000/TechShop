@@ -1597,3 +1597,179 @@ body {
         padding: 10px 14px;
     }
 }
+
+/* TechShop — Bloc réservé aux deux pages d'authentification */
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]):not(.techshop-auth *, .inscription-container *) {
+    box-sizing: border-box;
+    width: min(460px, calc(100% - 32px));
+    margin: clamp(32px, 9vh, 105px) auto 64px;
+    padding: clamp(22px, 5vw, 40px);
+    color: #fff;
+    background: linear-gradient(145deg, #14205ae6, #05081ef5);
+    border: 1px solid #78a0ff47;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px #0006, 0 0 40px #2846ff21;
+    backdrop-filter: blur(20px);
+    overflow-wrap: anywhere;
+}
+
+h1:has(~ form[name="registration_form"]),
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) h1 {
+    text-align: center;
+    font-size: clamp(26px, 5vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+    margin: 0 0 26px !important;
+}
+
+h1:has(~ form[name="registration_form"])::after,
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4169ff, #80caff);
+    box-shadow: 0 0 12px #508cff88;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) .inscription-description {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #c4d5ef;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #e0e8ff;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) input:is([type="email"], [type="password"], [type="text"]) {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    margin: 0 0 22px;
+    background: #ffffff12;
+    color: white;
+    border: 1px solid #96b4ff66;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) input::placeholder {
+    color: #b0bfdf;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) :is(input, button, a):focus-visible {
+    outline: 3px solid #80caff;
+    outline-offset: 3px;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) input:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    box-shadow: 0 0 0 1000px #172044 inset;
+    caret-color: white;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) div:has(> input[type="checkbox"]) {
+    display: grid;
+    grid-template-columns: 19px 1fr;
+    align-items: start;
+    gap: 10px;
+    margin: 0 0 24px;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) input[type="checkbox"] {
+    grid-area: 1 / 1;
+    width: 19px;
+    height: 19px;
+    margin: 2px 0 0;
+    accent-color: #527dff;
+    cursor: pointer;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) div:has(> input[type="checkbox"]) > label {
+    grid-area: 1 / 2;
+    color: #c9d5f5;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    cursor: pointer;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) button:is([type="submit"], :not([type])) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: white;
+    color: #05083d;
+    font: 700 17px/1.3 "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color .2s, box-shadow .2s;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) button:hover:not(:disabled) {
+    background: #dce8ff;
+    box-shadow: 0 8px 25px #78a0ff45;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) a {
+    color: #91caff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) :is(ul, .alert-danger, .invalid-feedback:not(:empty)) {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin: 10px 0 20px;
+    padding: 12px 15px;
+    background: #ff3c501f;
+    border: 1px solid #ff506666;
+    border-radius: 10px;
+    color: #ffbcc4;
+    font-size: 14px;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) .inscription-connexion {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #96b4ff33;
+    color: #c4d5ef;
+    text-align: center;
+    font-size: 14px;
+}
+
+:is(.techshop-auth, .inscription-container, form:has(input[name="_username"]):has(input[name="_password"]), form[name="registration_form"]) div.mb-3:has(a) {
+    padding: 14px;
+    background: #4673ff1f;
+    border: 1px solid #6496ff40;
+    border-radius: 12px;
+    color: #dbe5ff;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Titre extérieur du formulaire d'inscription Symfony standard */
+h1:has(~ form[name="registration_form"]):not(.techshop-auth *, .inscription-container *) {
+    margin: clamp(32px, 9vh, 105px) auto 22px !important;
+}
+
+h1 ~ form[name="registration_form"]:not(.techshop-auth *, .inscription-container *) {
+    margin-top: 0;
+}
