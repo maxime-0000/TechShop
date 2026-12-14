@@ -1,34 +1,41 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Utilisateur{% endblock %}
+{% block title %}{{ utilisateur.email }}{% endblock %}
 
 {% block body %}
-    <h1>Utilisateur</h1>
+<section class="users users-narrow">
+    <a class="users-back" href="{{ path('app_utilisateur_index') }}">Retour à la liste</a>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ utilisateur.id }}</td>
-            </tr>
-            <tr>
-                <th>Email</th>
-                <td>{{ utilisateur.email }}</td>
-            </tr>
-            <tr>
-                <th>Roles</th>
-                <td>{{ utilisateur.roles ? utilisateur.roles|json_encode : '' }}</td>
-            </tr>
-            <tr>
-                <th>Password</th>
-                <td>{{ utilisateur.password }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <header class="users-head">
+        <div class="users-identity">
+            <span class="users-avatar users-avatar-lg" aria-hidden="true">{{ utilisateur.email|first|upper }}</span>
+            <div>
+                <h1 class="users-title">{{ utilisateur.email }}</h1>
+                <p class="users-sub">Utilisateur n° {{ utilisateur.id }}</p>
+            </div>
+        </div>
+        <a class="users-btn" href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">Modifier</a>
+    </header>
 
-    <a href="{{ path('app_utilisateur_index') }}">back to list</a>
+    <div class="users-panel">
+        <dl class="users-details">
+            <dt>Identifiant</dt>
+            <dd>{{ utilisateur.id }}</dd>
 
-    <a href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">edit</a>
+            <dt>Email</dt>
+            <dd>{{ utilisateur.email }}</dd>
+
+            <dt>Rôles</dt>
+            <dd>
+                <div class="users-roles">
+                    {% for role in utilisateur.roles %}
+                        <span class="users-role" data-role="{{ role == 'ROLE_ADMIN' ? 'admin' : 'user' }}">{{ role|replace({'ROLE_': ''})|lower }}</span>
+                    {% endfor %}
+                </div>
+            </dd>
+        </dl>
+    </div>
 
     {{ include('utilisateur/_delete_form.html.twig') }}
+</section>
 {% endblock %}

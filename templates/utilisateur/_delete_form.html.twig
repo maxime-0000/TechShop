@@ -1,4 +1,10 @@
-<form method="post" action="{{ path('app_utilisateur_delete', {'id': utilisateur.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
-    <button class="btn">Delete</button>
-</form>
+<div class="users-panel users-danger">
+    <div>
+        <h2 class="users-panel-title">Supprimer cet utilisateur</h2>
+        <p>Cette action est définitive.</p>
+    </div>
+    <form method="post" action="{{ path('app_utilisateur_delete', {'id': utilisateur.id}) }}" onsubmit="return confirm('Supprimer définitivement cet utilisateur ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
+        <button class="users-btn-danger">Supprimer</button>
+    </form>
+</div>

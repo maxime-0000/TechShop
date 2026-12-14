@@ -1,37 +1,56 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Utilisateur index{% endblock %}
+{% block title %}Utilisateurs{% endblock %}
 
 {% block body %}
-    <h1>Utilisateur index</h1>
+<section class="users">
+    <header class="users-head">
+        <div>
+            <h1 class="users-title">Utilisateurs</h1>
+            <p class="users-sub">{{ utilisateurs|length }} compte{{ utilisateurs|length > 1 ? 's' : '' }}</p>
+        </div>
+        <a class="users-btn" href="{{ path('app_utilisateur_new') }}">Nouvel utilisateur</a>
+    </header>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Email</th>
-                <th>Roles</th>
-                <th>Password</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for utilisateur in utilisateurs %}
-            <tr>
-                <td>{{ utilisateur.email }}</td>
-                <td>{{ utilisateur.roles ? utilisateur.roles|json_encode : '' }}</td>
-                <td>{{ utilisateur.password }}</td>
-                <td>
-                    <a href="{{ path('app_utilisateur_show', {'id': utilisateur.id}) }}">show</a>
-                    <a href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_utilisateur_new') }}">Create new</a>
+    <div class="users-panel users-panel-flush">
+        <div class="users-table-wrap">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Rôles</th>
+                        <th class="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for utilisateur in utilisateurs %}
+                    <tr>
+                        <td>
+                            <div class="users-cell">
+                                <span class="users-avatar" aria-hidden="true">{{ utilisateur.email|first|upper }}</span>
+                                <span>{{ utilisateur.email }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="users-roles">
+                                {% for role in utilisateur.roles %}
+                                    <span class="users-role" data-role="{{ role == 'ROLE_ADMIN' ? 'admin' : 'user' }}">{{ role|replace({'ROLE_': ''})|lower }}</span>
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td class="actions">
+                            <a class="users-btn-ghost users-btn-sm" href="{{ path('app_utilisateur_show', {'id': utilisateur.id}) }}">Voir</a>
+                            <a class="users-btn-ghost users-btn-sm" href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">Modifier</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="users-empty">Aucun utilisateur pour le moment.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 {% endblock %}
