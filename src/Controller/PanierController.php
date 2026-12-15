@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\Paiement;
+use App\Service\PaiementService;
 use App\Repository\ProduitRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -12,9 +14,27 @@ use Symfony\Component\Routing\Attribute\Route;
 class PanierController extends AbstractController
 {
     #[Route('/panier', name: 'panier')]
-    public function index(Request $request, ProduitRepository $produitRepository): Response
+    public function index(Request $request, ProduitRepository $produitRepository, EntityManagerInterface $em): Response
     {
         $panier = $request->getSession()->get('panier', []);
+        $enCours = null;
+        if ($client = $this->getUser()) {
+            $session = $request->getSession();
+            if ($reference = $session->get('checkout')) {
+                $paiement = $em->find(Paiement::class, $reference);
+                if ($paiement && $paiement->utilisateur === $client && 'paye' === $paiement->statut) {
+                    foreach ($paiement->quantites as $id => $nombre) {
+                        while ($nombre-- > 0 && false !== ($position = array_search($id, $panier, true))) {
+                            unset($panier[$position]);
+                        }
+                    }
+                    $session->set('panier', array_values($panier));
+                    $session->remove('checkout');
+                    $this->addFlash('success', 'Paiement de test confirmé. Merci pour votre achat !');
+                }
+            }
+            $enCours = $em->getRepository(Paiement::class)->findOneBy(['utilisateur' => $client, 'statut' => 'en_attente']);
+        }
         $produits = [];
         $total = 0;
 
@@ -23,13 +43,14 @@ class PanierController extends AbstractController
 
             if ($produit) {
                 $produits[] = $produit;
-                $total += (int) str_replace('.', '', $produit->getPrix());
+                $total += PaiementService::centimes($produit->getPrix());
             }
         }
 
         return $this->render('panier.html.twig', [
             'produits' => $produits,
-            'total' => $total / 100
+            'enCours' => $enCours,
+            'total' => $total / 100,
         ]);
     }
 
@@ -81,114 +102,6 @@ class PanierController extends AbstractController
         }
 
         $request->getSession()->remove('panier');
-
-        return $this->redirectToRoute('panier', [], 303);
-    }
-
-    #[Route('/panier/acheter/{id}', name: 'panier_acheter_produit', methods: ['POST'])]
-    public function acheterProduit(
-        int $id,
-        Request $request,
-        ProduitRepository $produitRepository,
-        EntityManagerInterface $entityManager
-    ): Response
-    {
-        if (!$this->isCsrfTokenValid('panier', $request->request->get('_token'))) {
-            throw $this->createAccessDeniedException();
-        }
-
-        $panier = $request->getSession()->get('panier', []);
-        $position = array_search($id, $panier);
-
-        if ($position === false) {
-            $this->addFlash('danger', 'Ce produit ne se trouve pas dans votre panier.');
-
-            return $this->redirectToRoute('panier', [], 303);
-        }
-
-        $produit = $produitRepository->find($id);
-
-        if (!$produit) {
-            $this->addFlash('danger', 'Ce produit est indisponible.');
-
-            return $this->redirectToRoute('panier', [], 303);
-        }
-
-        if ($produit->getQuantite() <= 0) {
-            $this->addFlash('danger', 'Ce produit est en rupture de stock.');
-
-            return $this->redirectToRoute('panier', [], 303);
-        }
-
-        $produit->setQuantite($produit->getQuantite() - 1);
-
-        $entityManager->flush();
-
-        unset($panier[$position]);
-
-        $request->getSession()->set('panier', array_values($panier));
-
-        $this->addFlash('success', 'Achat réussi : ' . $produit->getNom());
-
-        return $this->redirectToRoute('panier', [], 303);
-    }
-
-    #[Route('/panier/acheter', name: 'panier_acheter', methods: ['POST'])]
-    public function acheter(
-        Request $request,
-        ProduitRepository $produitRepository,
-        EntityManagerInterface $entityManager
-    ): Response
-    {
-        if (!$this->isCsrfTokenValid('panier', $request->request->get('_token'))) {
-            throw $this->createAccessDeniedException();
-        }
-
-        $panier = $request->getSession()->get('panier', []);
-
-        if (empty($panier)) {
-            $this->addFlash('danger', 'Votre panier est vide.');
-
-            return $this->redirectToRoute('panier', [], 303);
-        }
-
-        $quantites = array_count_values($panier);
-        $produits = [];
-
-        foreach ($quantites as $id => $quantite) {
-            $produit = $produitRepository->find($id);
-
-            if (!$produit) {
-                $this->addFlash('danger', 'Un produit est indisponible.');
-
-                return $this->redirectToRoute('panier', [], 303);
-            }
-
-            if ($produit->getQuantite() < $quantite) {
-                $this->addFlash(
-                    'danger',
-                    'Stock insuffisant pour : ' . $produit->getNom()
-                );
-
-                return $this->redirectToRoute('panier', [], 303);
-            }
-
-            $produits[$id] = $produit;
-        }
-
-        foreach ($quantites as $id => $quantite) {
-            $produit = $produits[$id];
-
-            $produit->setQuantite(
-                $produit->getQuantite() - $quantite
-            );
-        }
-
-        $entityManager->flush();
-
-        $request->getSession()->remove('panier');
-
-        $this->addFlash('success', 'Votre achat a été effectué avec succès !');
 
         return $this->redirectToRoute('panier', [], 303);
     }

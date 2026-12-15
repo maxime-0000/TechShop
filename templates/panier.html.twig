@@ -15,6 +15,25 @@
         {% endfor %}
     {% endfor %}
 
+    {% if enCours %}
+        <div class="alert alert-info">
+            Paiement de test en attente de {{ (enCours.centimes / 100)|number_format(2, ',', ' ') }} €.
+            {% for route, label in {'paiement_reprendre': 'Reprendre sur Stripe', 'paiement_annuler': 'Annuler le paiement'} %}
+                <form method="post" class="d-inline" data-turbo="false"
+                      action="{{ path(route, {session_id: enCours.sessionId}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                    <button class="btn-panier">{{ label }}</button>
+                </form>
+            {% endfor %}
+        </div>
+    {% elseif produits is not empty %}
+        {% if app.user %}
+            <p>Stripe en mode test · Aucun débit réel.</p>
+        {% else %}
+            <a href="{{ path('app_login', {_target_path: path('panier')}) }}">Se connecter pour payer</a>
+        {% endif %}
+    {% endif %}
+
     {% if produits is empty %}
 
         <p>Votre panier est vide pour le moment.</p>
@@ -54,19 +73,19 @@
 
                                 </form>
 
-                                <form method="POST"
-                                      action="{{ path('panier_acheter_produit', {'id': produit.id}) }}"
-                                      onsubmit="return confirm('Voulez-vous acheter ce produit ?');">
+                                {% if app.user and not enCours %}
+                                <form method="POST" data-turbo="false" action="{{ path('panier_acheter_produit', {'id': produit.id}) }}">
 
                                     <input type="hidden"
                                            name="_token"
                                            value="{{ csrf_token('panier') }}">
 
                                     <button type="submit" class="btn-panier">
-                                        Acheter
+                                        Payer avec Stripe
                                     </button>
 
                                 </form>
+                                {% endif %}
 
                             </div>
                         </td>
@@ -96,19 +115,19 @@
 
                 </form>
 
-                <form method="POST"
-                      action="{{ path('panier_acheter') }}"
-                      onsubmit="return confirm('Voulez-vous acheter tous les produits du panier ?');">
+                {% if app.user and not enCours %}
+                <form method="POST" data-turbo="false" action="{{ path('panier_acheter') }}">
 
                     <input type="hidden"
                            name="_token"
                            value="{{ csrf_token('panier') }}">
 
                     <button type="submit" class="btn-panier">
-                        Tout acheter
+                        Tout payer avec Stripe
                     </button>
 
                 </form>
+                {% endif %}
 
             </div>
 
