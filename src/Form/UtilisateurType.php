@@ -23,7 +23,7 @@ class UtilisateurType extends AbstractType
                 'Client' => 'ROLE_CLIENT',
                 'Administrateur' => 'ROLE_ADMIN',
                 'Responsable Marketing' => 'ROLE_RESPONSABLE_MARKETING',
-                'Responsable Entrepro' => 'ROLE_RESPONSABLE_ENTREPROT',
+                'Responsable Entrepot' => 'ROLE_RESPONSABLE_ENTREPOT',
             ],
             'multiple' => true,
             'expanded' => true, // cases à cocher ; mettre false pour une liste déroulante
