@@ -10,6 +10,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\SearchType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 
 class ProduitType extends AbstractType
 {
@@ -22,24 +23,31 @@ class ProduitType extends AbstractType
                     'placeholder' => 'Enter nom',
                 ],
             ])
-            ->add('save', SubmitType::class, [
-                'attr' => ['class' => 'save'],
-            ])
             ->add('marque', null, [
                 'class' => Marque::class,
                 'choice_label' => 'nom',
                 'label' => 'Marque',
+                'required' => true,
             ])
             ->add('categorie', null, [
                 'class' => Categorie::class,
                 'choice_label' => 'nom',
                 'label' => 'Categorie',
+                'required' => true,
             ])
-            ->add('nom')
-            ->add('quantite')
+            ->add('quantite', IntegerType::class, [
+                'label' => 'Quantité',
+                'attr' => ['min' => 0],
+            ])
             ->add('description')
-            ->add('imageUrl')
-            ->add('prix')
+            ->add('imageUrl', null, [
+                'label' => 'URL de l’image',
+                'required' => true,
+            ])
+            ->add('prix', IntegerType::class, [
+                'label' => 'Prix',
+                'attr' => ['min' => 1],
+            ])
         ;
     }
 

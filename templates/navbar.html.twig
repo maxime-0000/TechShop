@@ -28,16 +28,7 @@
                 
                 {% set route = app.request.attributes.get('_route') %}
                 
-                <nav class="navbar">
-                {% if route != 'accueil' %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ path('accueil') }}">
-                        Accueil
-                    </a>
-                </li>
-                {% endif %}
-              
-                
+                <nav class="navbar">                              
                 {% if route != 'catalogue' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('catalogue') }}">
@@ -62,15 +53,17 @@
                 </li>
                 {% endif %}
 
-                {% if is_granted('ROLE_ADMIN') %}
-                {% if route != 'app_statistique_index' %}
+                {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_RESPONSABLE_MARKETING') %}
+                {% if route != 'app_produit_index' %}
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_statistique_index') }}">
-                        Statistique
+                    <a class="nav-link" href="{{ path('app_produit_index') }}">
+                        Produits
                     </a>
                 </li>
                 {% endif %}
+                {% endif %}
                 
+                {% if is_granted('ROLE_ADMIN') %}
                 {% if route != 'app_utilisateur_index' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_utilisateur_index') }}">

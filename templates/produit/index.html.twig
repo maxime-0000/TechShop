@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion produits{% endblock %}
+
+{% block body %}
+    <section class="stats">
+        <header class="stats-head">
+            <div>
+                <h1 class="stats-title">Gestion Produits</h1>
+            </div>
+            <a class="stats-btn" href="{{ path('app_produit_new') }}">Nouveau produit</a>
+        </header>
+        <div class="stats-panel stats-search">
+    {{ form_start(search, {'attr': {'class': 'search-form'}}) }}
+        <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            {{ form_widget(search.q, {'attr': {'class': 'search-input', 'placeholder': 'Rechercher par nom...'}}) }}
+            <button type="submit" class="search-btn">Rechercher</button>
+        </div>
+    {{ form_end(search, {'render_rest': false}) }}
+</div>
+
+        <div class="stats-panel stats-panel-flush">
+            <div class="stats-table-wrap">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Description</th>
+                            <th class="num">Prix</th>
+                            <th class="stock-col">Quantité</th>
+                            <th class="num">Valeur</th>
+                            <th><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for produit in produits %}
+                        <tr>
+                            <td>
+                                <div class="stats-product">
+                                    {% if produit.imageUrl %}
+                                        <img class="stats-thumb" src="{{ produit.imageUrl }}" alt="" loading="lazy">
+                                    {% else %}
+                                        <span class="stats-thumb stats-thumb-empty"></span>
+                                    {% endif %}
+                                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}">{{ produit.nom }}</a>
+                                </div>
+                            </td>
+                            <td class="muted">
+                                {{ produit.description|length > 70 ? produit.description|slice(0, 70) ~ '…' : produit.description }}
+                            </td>
+                            <td class="num">{{ produit.prix|number_format(2, ',', ' ') }} €</td>
+                            <td class="stock-col">
+                                <span class="stats-bar-num">{{ produit.quantite }}</span>
+                            </td>
+                            <td class="num">{{ (produit.quantite * produit.prix)|number_format(2, ',', ' ') }} €</td>
+                            <td class="actions">
+                                <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+{% endblock %}

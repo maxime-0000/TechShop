@@ -9,12 +9,12 @@
     <section class="stats">
         <header class="stats-head">
             <div>
-                <a class="stats-back" href="{{ path('app_statistique_index') }}">‹ Retour aux statistiques</a>
+                <a class="stats-back" href="{{ path('app_produit_index') }}">‹ Retour aux produits</a>
                 <h1 class="stats-title">{{ produit.nom }}</h1>
                 <p class="stats-sub"><span class="stats-pill" data-state="{{ etat }}">{{ libelle }}</span> Référence n° {{ produit.id }}</p>
             </div>
             <div class="stats-actions">
-                <a class="stats-btn" href="{{ path('app_statistique_edit', {'id': produit.id}) }}">Modifier</a>
+                <a class="stats-btn" href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
             </div>
         </header>
 
@@ -54,7 +54,7 @@
                 <h2 class="stats-panel-title">Supprimer ce produit</h2>
                 <p class="stats-text">Cette action est définitive.</p>
             </div>
-            {{ include('statistique/_delete_form.html.twig') }}
+            {{ include('produit/_delete_form.html.twig') }}
         </div>
     </section>
 {% endblock %}
