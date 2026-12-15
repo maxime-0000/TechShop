@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotNull;
 
 class ContactFormType extends AbstractType
 {
@@ -31,7 +32,20 @@ class ContactFormType extends AbstractType
                 'attr' => ['class' => 'form-control'],
             ]);
 
-        if (!$options['avis_client']) {
+        if ($options['avis_client']) {
+            $builder->add('note', ChoiceType::class, [
+                'label' => 'Votre note',
+                'choices' => [
+                    '1 étoile' => 1,
+                    '2 étoiles' => 2,
+                    '3 étoiles' => 3,
+                    '4 étoiles' => 4,
+                    '5 étoiles' => 5,
+                ],
+                'expanded' => true,
+                'constraints' => [new NotNull(message: 'Veuillez choisir une note de 1 à 5 étoiles.')],
+            ]);
+        } else {
             $builder->add('probleme', ChoiceType::class, [
                 'choices' => [
                     'Défaut technique' => 'Défaut technique',

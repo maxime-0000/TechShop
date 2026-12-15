@@ -54,16 +54,18 @@ class ContactController extends AbstractController
             } else {
                 $produit = $message->getProduit();
                 $motif = $avisClient ? 'Avis client' : $message->getProbleme();
+                $note = $avisClient ? sprintf("Note : %d/5\n", $message->getNote()) : '';
                 $email = (new Email())
                     ->from('techshop@chartres.sportludique.fr')
                     ->to('techshop@chartres.sportludique.fr')
                     ->replyTo($message->getEmail())
                     ->subject('[TechShop] ' . $motif)
                     ->text(sprintf(
-                        "Nouvelle demande depuis le formulaire de contact TechShop\n\nAdresse e-mail : %s\nProduit concerné : %s\nMotif : %s\n\nDescription :\n%s\n",
+                        "Nouvelle demande depuis le formulaire de contact TechShop\n\nAdresse e-mail : %s\nProduit concerné : %s\nMotif : %s\n%s\nDescription :\n%s\n",
                         $message->getEmail(),
                         $produit?->getNom() ?? 'Aucun produit précisé',
                         $motif,
+                        $note,
                         $message->getDescription(),
                     ));
 

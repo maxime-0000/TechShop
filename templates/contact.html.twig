@@ -51,6 +51,21 @@
                     {{ form_widget(contactForm.probleme) }}
                     {{ form_errors(contactForm.probleme) }}
                 </div>
+            {% else %}
+                <fieldset class="contact-form-field">
+                    <legend>Votre note</legend>
+                    <div class="rating-options">
+                        {% for option in contactForm.note %}
+                            <div class="rating-option">
+                                {{ form_widget(option, {attr: {class: 'rating-input'}}) }}
+                                <label for="{{ option.vars.id }}" title="{{ option.vars.label }}">
+                                    <span aria-hidden="true">★</span><span class="sr-only">{{ option.vars.label }}</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(contactForm.note) }}
+                </fieldset>
             {% endif %}
 
             <div class="contact-form-field">
