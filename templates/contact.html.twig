@@ -19,7 +19,11 @@
     {% endfor %}
 
     <section class="contact-form-section" aria-labelledby="contact-form-title">
-        <h2 id="contact-form-title">Formulaire de contact</h2>
+        <nav class="contact-options" aria-label="Type de contact">
+            <a class="btn {{ type == 'probleme' ? 'btn-primary' : 'btn-secondary' }}" href="{{ path('contact', {type: 'probleme'}) }}" {% if type == 'probleme' %}aria-current="page"{% endif %}>Problème produit</a>
+            <a class="btn {{ type == 'avis' ? 'btn-primary' : 'btn-secondary' }}" href="{{ path('contact', {type: 'avis'}) }}" {% if type == 'avis' %}aria-current="page"{% endif %}>Avis client</a>
+        </nav>
+        <h2 id="contact-form-title">{{ type == 'avis' ? 'Laisser un avis' : 'Signaler un problème produit' }}</h2>
 
         {{ form_start(contactForm, {attr: {class: 'contact-form'}}) }}
             {{ form_errors(contactForm) }}
@@ -41,11 +45,13 @@
                 {{ form_errors(contactForm.produit) }}
             </div>
 
-            <div class="contact-form-field">
-                {{ form_label(contactForm.probleme) }}
-                {{ form_widget(contactForm.probleme) }}
-                {{ form_errors(contactForm.probleme) }}
-            </div>
+            {% if type == 'probleme' %}
+                <div class="contact-form-field">
+                    {{ form_label(contactForm.probleme) }}
+                    {{ form_widget(contactForm.probleme) }}
+                    {{ form_errors(contactForm.probleme) }}
+                </div>
+            {% endif %}
 
             <div class="contact-form-field">
                 {{ form_label(contactForm.description) }}
@@ -53,7 +59,7 @@
                 {{ form_errors(contactForm.description) }}
             </div>
 
-            <button class="btn btn-primary" type="submit">Envoyer le message</button>
+            <button class="btn btn-primary" type="submit">{{ type == 'avis' ? 'Envoyer mon avis' : 'Envoyer le message' }}</button>
         {{ form_end(contactForm) }}
     </section>
 </main>
