@@ -17,7 +17,7 @@ use App\Form\RechercheType;
 #[Route('/produit')]
 #[IsGranted(new Expression('is_granted("ROLE_ADMIN") or is_granted("ROLE_RESPONSABLE_MARKETING")'))]
 
-final class ProduitController extends AbstractController
+Class ProduitController extends AbstractController
 {
     #[Route(name: 'app_produit_index', methods: ['GET'])]
     public function index(ProduitRepository $produitRepository, Request $request): Response
