@@ -1,20 +1,117 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello StatistiqueController!{% endblock %}
+{% block title %}Statistiques{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<section class="stats">
+    <header class="stats-head">
+        <div>
+            <h1 class="stats-title">Statistiques</h1>
+            <p class="stats-sub">État des stocks de la boutique</p>
+        </div>
+    </header>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    {# Chiffres clés #}
+    <div class="stats-kpis">
+        <div class="stats-kpi">
+            <span class="stats-kpi-label">Produits</span>
+            <span class="stats-kpi-value">{{ totalProduits }}</span>
+        </div>
+        <div class="stats-kpi">
+            <span class="stats-kpi-label">Unités en stock</span>
+            <span class="stats-kpi-value">{{ unites|number_format(0, ',', ' ') }}</span>
+        </div>
+        <div class="stats-kpi">
+            <span class="stats-kpi-label">Valeur du stock</span>
+            <span class="stats-kpi-value">{{ valeurStock|number_format(0, ',', ' ') }} <small>€</small></span>
+        </div>
+        <div class="stats-kpi">
+            <span class="stats-kpi-label">Ruptures</span>
+            <span class="stats-kpi-value">{{ repartition.out }}</span>
+        </div>
+    </div>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>D:/users/maletchi/Desktop/TechShop/src/Controller/StatistiqueController.php</code></li>
-        <li>Your template at <code>D:/users/maletchi/Desktop/TechShop/templates/statistique/index.html.twig</code></li>
-    </ul>
-</div>
+    {# Répartition des stocks #}
+    <div class="stats-panel">
+        <h2 class="stats-panel-title">Répartition des stocks</h2>
+        <div class="stats-split" role="img" aria-label="{{ repartition.ok }} en stock, {{ repartition.low }} stock faible, {{ repartition.out }} en rupture">
+            <span class="seg-ok" style="flex: {{ repartition.ok }}"></span>
+            <span class="seg-low" style="flex: {{ repartition.low }}"></span>
+            <span class="seg-out" style="flex: {{ repartition.out }}"></span>
+        </div>
+        <ul class="stats-legend">
+            <li><span class="dot seg-ok"></span> En stock <b>{{ repartition.ok }}</b></li>
+            <li><span class="dot seg-low"></span> Stock faible (≤ {{ seuil }}) <b>{{ repartition.low }}</b></li>
+            <li><span class="dot seg-out"></span> Rupture <b>{{ repartition.out }}</b></li>
+        </ul>
+    </div>
+
+    {# Recherche par nom #}
+    <div class="stats-search">
+        <form method="get" action="{{ path('app_statistique_index') }}" class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" name="q" value="{{ recherche }}" class="search-input" placeholder="Rechercher par nom..." aria-label="Rechercher un produit par nom">
+            <button type="submit" class="search-btn">Rechercher</button>
+        </form>
+    </div>
+
+    {# Tableau des produits #}
+    <div class="stats-panel stats-panel-flush">
+        <div class="stats-table-wrap">
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Marque</th>
+                        <th>Catégorie</th>
+                        <th class="num">Prix</th>
+                        <th>Stock</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for produit in produits %}
+                    {% set quantite = produit.quantite ?? 0 %}
+                    {% set etat = quantite <= 0 ? 'out' : (quantite <= seuil ? 'low' : 'ok') %}
+                    <tr>
+                        <td>
+                            <div class="stats-product">
+                                {% if produit.imageUrl %}
+                                    <img class="stats-thumb" src="{{ produit.imageUrl }}" alt="">
+                                {% else %}
+                                    <span class="stats-thumb"></span>
+                                {% endif %}
+                                <span>{{ produit.nom }}</span>
+                            </div>
+                        </td>
+                        <td class="muted">{{ produit.marque ? produit.marque.nom : '—' }}</td>
+                        <td class="muted">{{ produit.categorie ? produit.categorie.nom : '—' }}</td>
+                        <td class="num">{{ produit.prix|number_format(0, ',', ' ') }} €</td>
+                        <td class="stock-col">
+                            <span class="stats-bar" data-state="{{ etat }}">
+                                <span class="stats-bar-fill" style="width: {{ (quantite / quantiteMax * 100)|round }}%"></span>
+                            </span>
+                            <span class="stats-bar-num">{{ quantite }}</span>
+                        </td>
+                        <td>
+                            <span class="stats-pill" data-state="{{ etat }}">
+                                {{ etat == 'out' ? 'Rupture' : (etat == 'low' ? 'Stock faible' : 'En stock') }}
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="stats-empty">
+                            {{ recherche ? 'Aucun produit ne correspond à « ' ~ recherche ~ ' ».' : 'Aucun produit pour le moment.' }}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 {% endblock %}
