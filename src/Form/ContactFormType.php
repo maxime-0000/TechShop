@@ -29,8 +29,10 @@ class ContactFormType extends AbstractType
                 'required' => false,
                 'label' => 'Produit concerné',
                 'attr' => ['class' => 'form-control'],
-            ])
-            ->add('probleme', ChoiceType::class, [
+            ]);
+
+        if (!$options['avis_client']) {
+            $builder->add('probleme', ChoiceType::class, [
                 'choices' => [
                     'Défaut technique' => 'Défaut technique',
                     'Défaut visuel' => 'Défaut visuel',
@@ -41,16 +43,18 @@ class ContactFormType extends AbstractType
                 'placeholder' => 'Choisissez le type de demande',
                 'label' => 'Motif de votre demande',
                 'attr' => ['class' => 'form-control'],
-            ])
-            ->add('description', TextareaType::class, [
-                'label' => 'Description',
-                'attr' => [
-                    'class' => 'form-control',
-                    'rows' => 7,
-                    'maxlength' => 5000,
-                    'placeholder' => 'Décrivez précisément le problème rencontré ou votre demande.',
-                ],
             ]);
+        }
+
+        $builder->add('description', TextareaType::class, [
+            'label' => $options['avis_client'] ? 'Votre avis' : 'Description',
+            'attr' => [
+                'class' => 'form-control',
+                'rows' => 7,
+                'maxlength' => 5000,
+                'placeholder' => $options['avis_client'] ? 'Partagez votre expérience avec nous.' : 'Décrivez précisément le problème rencontré ou votre demande.',
+            ],
+        ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -58,7 +62,9 @@ class ContactFormType extends AbstractType
         $resolver->setDefaults([
             'data_class' => ContactMessage::class,
             'email_readonly' => false,
+            'avis_client' => false,
         ]);
         $resolver->setAllowedTypes('email_readonly', 'bool');
+        $resolver->setAllowedTypes('avis_client', 'bool');
     }
 }
