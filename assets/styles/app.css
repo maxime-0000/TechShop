@@ -124,6 +124,51 @@ body {
     margin-bottom: 24px;
 }
 
+.rating-options {
+    display: flex;
+    width: fit-content;
+    gap: 4px;
+}
+
+.rating-option {
+    position: relative;
+}
+
+.rating-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.rating-option label {
+    margin: 0;
+    color: #777f8d;
+    font-size: 2rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.rating-option:has(input:checked) label,
+.rating-option:has(~ .rating-option input:checked) label {
+    color: #ad6800;
+}
+
+.rating-options:has(.rating-option:hover) .rating-option label {
+    color: #777f8d;
+}
+
+.rating-options:has(.rating-option:hover) .rating-option:hover label,
+.rating-options:has(.rating-option:hover) .rating-option:has(~ .rating-option:hover) label {
+    color: #ad6800;
+}
+
+.rating-input:focus-visible + label {
+    outline: 2px solid #1025db;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
 .contact-intro p {
     color: var(--texte-secondaire);
 }

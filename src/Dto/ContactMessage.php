@@ -13,6 +13,9 @@ class ContactMessage
 
     private ?Produit $produit = null;
 
+    #[Assert\Range(min: 1, max: 5)]
+    private ?int $note = null;
+
     #[Assert\NotBlank(message: 'Veuillez choisir le type de problème.')]
     private ?string $probleme = null;
 
@@ -47,6 +50,18 @@ class ContactMessage
     public function getProbleme(): ?string
     {
         return $this->probleme;
+    }
+
+    public function getNote(): ?int
+    {
+        return $this->note;
+    }
+
+    public function setNote(?int $note): static
+    {
+        $this->note = $note;
+
+        return $this;
     }
 
     public function setProbleme(?string $probleme): static
