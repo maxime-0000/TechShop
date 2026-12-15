@@ -7,10 +7,14 @@ use App\Form\UtilisateurType;
 use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Validator\Constraints\Length;
+
 
 #[Route('/utilisateur')]
 #[IsGranted('ROLE_ADMIN')]
@@ -25,13 +29,18 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/new', name: 'app_utilisateur_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
     {
         $utilisateur = new Utilisateur();
         $form = $this->createForm(UtilisateurType::class, $utilisateur);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // Le champ "password" contient le texte saisi : on le hashe avant d'enregistrer
+            $utilisateur->setPassword(
+                $passwordHasher->hashPassword($utilisateur, $utilisateur->getPassword())
+            );
+
             $entityManager->persist($utilisateur);
             $entityManager->flush();
 
@@ -53,12 +62,31 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_utilisateur_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Utilisateur $utilisateur, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Utilisateur $utilisateur, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
     {
         $form = $this->createForm(UtilisateurType::class, $utilisateur);
+        $form->remove('password');
         $form->handleRequest($request);
 
+        // Barre pour changer le mot de passe
+        $passwordForm = $this->createFormBuilder()
+            ->add('plainPassword', PasswordType::class, [
+                'label' => 'Nouveau mot de passe',
+                'constraints' => [new Length(min: 6, minMessage: '6 caractères minimum.')],
+            ])
+            ->getForm();
+        $passwordForm->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if ($passwordForm->isSubmitted() && $passwordForm->isValid()) {
+            $utilisateur->setPassword(
+                $passwordHasher->hashPassword($utilisateur, $passwordForm->get('plainPassword')->getData())
+            );
             $entityManager->flush();
 
             return $this->redirectToRoute('app_utilisateur_index', [], Response::HTTP_SEE_OTHER);
@@ -67,6 +95,7 @@ final class UtilisateurController extends AbstractController
         return $this->render('utilisateur/edit.html.twig', [
             'utilisateur' => $utilisateur,
             'form' => $form,
+            'passwordForm' => $passwordForm,
         ]);
     }
 
