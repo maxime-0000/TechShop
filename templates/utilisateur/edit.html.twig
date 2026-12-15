@@ -9,14 +9,17 @@
     <header class="users-head">
         <div>
             <h1 class="users-title">Modifier l’utilisateur</h1>
-            <p class="users-sub">{{ utilisateur.email }}</p>
         </div>
     </header>
 
     <div class="users-panel users-form">
         {{ include('utilisateur/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+        {{ form_start(passwordForm) }}
+            {{ form_widget(passwordForm) }}
+            <button class="users-btn">Changer</button>
+        {{ form_end(passwordForm) }}
     </div>
-
+    
     {{ include('utilisateur/_delete_form.html.twig') }}
 </section>
 {% endblock %}
