@@ -13,6 +13,20 @@ class ProduitRepository extends ServiceEntityRepository
         parent::__construct($registry, Produit::class);
     }
 
+    /** @return list<Produit> */
+    public function findProduitsVedettes(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.quantite > 0')
+            ->andWhere('p.imageUrl IS NOT NULL')
+            ->andWhere("p.imageUrl <> ''")
+            ->orderBy('p.quantite', 'DESC')
+            ->addOrderBy('p.id', 'DESC')
+            ->setMaxResults(4)
+            ->getQuery()
+            ->getResult();
+    }
+
     // src/Repository/StatistiqueRepository.php
     public function searchByNom(?string $term): array
     {
@@ -39,7 +53,8 @@ class ProduitRepository extends ServiceEntityRepository
     $qb = $this->createQueryBuilder('p');
 
     if ($recherche !== '') {
-        $qb->andWhere('p.nom LIKE :recherche')
+        $qb->leftJoin('p.marque', 'marqueRecherche')
+           ->andWhere('(p.nom LIKE :recherche OR marqueRecherche.nom LIKE :recherche)')
            ->setParameter('recherche', '%' . $recherche . '%');
     }
 

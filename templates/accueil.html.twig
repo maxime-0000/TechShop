@@ -1,10 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil | TechShop{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block body %}
 
 <main class="home container py-5">
+    <h1 class="sr-only">Accueil TechShop</h1>
+
+    <form class="home-search search-box" role="search" method="get" action="{{ path('catalogue') }}">
+        <label class="sr-only" for="accueil-recherche">Rechercher un produit ou une marque</label>
+        <input class="search-input" id="accueil-recherche" name="recherche" type="search" placeholder="Rechercher un produit, une marque…">
+        <button class="search-btn" type="submit">Rechercher</button>
+    </form>
 
     {# Carrousel des produits #}
     <section class="product-carousel mb-5"
@@ -29,9 +36,9 @@
                             La sélection TechShop
                         </p>
 
-                        <h1 class="display-4 font-weight-bold">
+                        <h2 class="display-4 font-weight-bold">
                             {{ produit.nom }}
-                        </h1>
+                        </h2>
 
                         <p class="carousel-description lead">
                             {{ produit.description }}
@@ -61,7 +68,7 @@
                         </p>
 
                         <a class="carousel-cta btn btn-primary btn-lg"
-                           href="{{ path('catalogue') }}">
+                           href="{{ path('produit_detail', {id: produit.id}) }}">
                             Je découvre
                         </a>
 
@@ -69,7 +76,7 @@
 
                     <div class="carousel-art" aria-hidden="true">
                         {% if produit.imageUrl %}
-                            <img class="carousel-product-image" src="{{ produit.imageUrl }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                            <img class="carousel-product-image" src="{{ produit.imageUrl }}" alt="" {% if not loop.first %}loading="lazy"{% endif %} referrerpolicy="no-referrer">
                         {% else %}
                             <span>{{ produit.nom|first|upper }}</span>
                             <small>TECHSHOP</small>
@@ -91,9 +98,9 @@
                             Bienvenue chez TechShop
                         </p>
 
-                        <h1 class="display-4 font-weight-bold">
+                        <h2 class="display-4 font-weight-bold">
                             La technologie qui vous ressemble.
-                        </h1>
+                        </h2>
 
                         <p class="carousel-description lead">
                             Retrouvez bientôt ici nos produits à découvrir.
@@ -159,6 +166,47 @@
 
     </section>
 
+    {% if categories %}
+        <section class="home-section" aria-labelledby="accueil-categories">
+            <header class="home-section-header">
+                <h2 id="accueil-categories">Explorer les catégories</h2>
+                <a href="{{ path('catalogue') }}">Toutes les catégories <span aria-hidden="true">→</span></a>
+            </header>
+            <ul class="home-categories">
+                {% for categorie in categories %}
+                    <li><a href="{{ path('catalogue', {categorie: categorie.id}) }}">{{ categorie.nom }} <span aria-hidden="true">›</span></a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if nouveautes %}
+        <section class="home-section" aria-labelledby="accueil-nouveautes">
+            <header class="home-section-header">
+                <h2 id="accueil-nouveautes">Nouveautés</h2>
+            </header>
+            <div class="home-nouveautes">
+                {% for produit in nouveautes %}
+                    <article class="home-nouveaute">
+                        <a href="{{ path('produit_detail', {id: produit.id}) }}">
+                            <div class="home-nouveaute-visuel">
+                                {% if produit.imageUrl %}
+                                    <img src="{{ produit.imageUrl }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                                {% else %}
+                                    <span>Photo indisponible</span>
+                                {% endif %}
+                            </div>
+                            <h3>{{ produit.nom }}</h3>
+                            <p class="carte-prix">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
+                            <span class="carte-stock" data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}">
+                                {{ produit.quantite > 0 ? 'En stock' : 'Rupture de stock' }}
+                            </span>
+                        </a>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 
     {# Les engagements TechShop #}
     <section class="row" aria-label="Les engagements TechShop">
