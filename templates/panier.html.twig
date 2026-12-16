@@ -3,139 +3,92 @@
 {% block title %}Panier{% endblock %}
 
 {% block body %}
-<main class="container py-5">
-
-    <h1>Votre panier</h1>
+<main class="panier-page container py-5">
+    <a class="fiche-produit-retour" href="{{ path('catalogue') }}"><span aria-hidden="true">←</span> Continuer mes achats</a>
+    <h1 class="mb-4">Votre panier</h1>
 
     {% for type, messages in app.flashes %}
         {% for message in messages %}
-            <div class="alert alert-{{ type }}" role="alert">
-                {{ message }}
-            </div>
+            <div class="alert alert-{{ type }}" role="status">{{ message }}</div>
         {% endfor %}
     {% endfor %}
 
     {% if enCours %}
         <div class="alert alert-info">
-            Paiement de test en attente de {{ (enCours.centimes / 100)|number_format(2, ',', ' ') }} €.
-            {% for route, label in {'paiement_reprendre': 'Reprendre sur Stripe', 'paiement_annuler': 'Annuler le paiement'} %}
-                <form method="post" class="d-inline" data-turbo="false"
-                      action="{{ path(route, {session_id: enCours.sessionId}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
-                    <button class="btn-panier">{{ label }}</button>
-                </form>
-            {% endfor %}
+            <p>Paiement de test en attente de {{ (enCours.centimes / 100)|number_format(2, ',', ' ') }} €.</p>
+            <div class="panier-actions">
+                {% for route, label in {'paiement_reprendre': 'Reprendre sur Stripe', 'paiement_annuler': 'Annuler le paiement'} %}
+                    <form method="post" data-turbo="false" action="{{ path(route, {session_id: enCours.sessionId}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                        <button class="btn {{ loop.first ? 'btn-primary' : 'btn-outline-secondary' }}">{{ label }}</button>
+                    </form>
+                {% endfor %}
+            </div>
         </div>
-    {% elseif produits is not empty %}
-        {% if app.user %}
-            <p>Stripe en mode test · Aucun débit réel.</p>
-        {% else %}
-            <a href="{{ path('app_login', {_target_path: path('panier')}) }}">Se connecter pour payer</a>
-        {% endif %}
     {% endif %}
 
     {% if produits is empty %}
-
-        <p>Votre panier est vide pour le moment.</p>
-
+        <section class="panier-panneau">
+            <p>Votre panier est vide.</p>
+            <a class="btn btn-primary" href="{{ path('catalogue') }}">Découvrir le catalogue</a>
+        </section>
     {% else %}
-
-        <table class="table text-white">
-            <thead>
-                <tr>
-                    <th>Produit</th>
-                    <th>Prix</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for produit in produits %}
-                    <tr>
-                        <td>{{ produit.nom }}</td>
-
-                        <td>{{ produit.prix|number_format(2, ',', ' ') }} €</td>
-
-                        <td>
-                            <div class="d-flex align-items-center">
-
-                                <form method="POST"
-                                      action="{{ path('panier_supprimer', {'id': produit.id}) }}"
-                                      class="mr-3">
-
-                                    <input type="hidden"
-                                           name="_token"
-                                           value="{{ csrf_token('panier') }}">
-
-                                    <button type="submit" class="btn-panier">
-                                        Supprimer
-                                    </button>
-
+        <div class="panier-grille">
+            <section class="panier-panneau" aria-labelledby="panier-articles">
+                <h2 class="h4" id="panier-articles">Articles</h2>
+                {% for ligne in produits %}
+                    {% set produit = ligne.produit %}
+                    <article class="panier-article">
+                        {% if produit.imageUrl %}
+                            <img src="{{ produit.imageUrl }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                        {% endif %}
+                        <div class="panier-article-info">
+                            <h3 class="h6 mb-1"><a href="{{ path('produit_detail', {id: produit.id}) }}" title="{{ produit.nom }}" aria-label="{{ produit.nom }}">{{ produit.nom|nom_produit_court }}</a></h3>
+                            <p class="mb-1">{{ produit.prix|number_format(2, ',', ' ') }} € l’unité</p>
+                            {% if ligne.quantite > produit.quantite %}
+                                <p class="text-danger mb-1">{{ produit.quantite > 0 ? produit.quantite ~ ' unité(s) en stock' : 'Rupture de stock' }}</p>
+                            {% endif %}
+                            <div class="panier-actions">
+                                <form class="panier-actions" method="post" action="{{ path('panier_quantite', {id: produit.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                                    <button class="btn btn-sm btn-outline-primary" type="submit" name="quantite" value="{{ ligne.quantite - 1 }}" aria-label="Retirer une unité de {{ produit.nom }}">−</button>
+                                    <span aria-label="Quantité">{{ ligne.quantite }}</span>
+                                    <button class="btn btn-sm btn-outline-primary" type="submit" name="quantite" value="{{ ligne.quantite + 1 }}" aria-label="Ajouter une unité de {{ produit.nom }}"{% if ligne.quantite >= produit.quantite %} disabled{% endif %}>+</button>
+                                    <button class="btn btn-link btn-sm" type="submit" name="quantite" value="0">Supprimer</button>
                                 </form>
-
-                                {% if app.user and not enCours %}
-                                <form method="POST" data-turbo="false" action="{{ path('panier_acheter_produit', {'id': produit.id}) }}">
-
-                                    <input type="hidden"
-                                           name="_token"
-                                           value="{{ csrf_token('panier') }}">
-
-                                    <button type="submit" class="btn-panier">
-                                        Payer avec Stripe
-                                    </button>
-
-                                </form>
+                                {% if app.user and not enCours and produit.quantite > 0 %}
+                                    <form method="post" data-turbo="false" action="{{ path('panier_acheter_produit', {id: produit.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                                        <button class="btn btn-link btn-sm" type="submit">Payer une unité</button>
+                                    </form>
                                 {% endif %}
-
                             </div>
-                        </td>
-                    </tr>
+                        </div>
+                        <strong>{{ ligne.sousTotal|number_format(2, ',', ' ') }} €</strong>
+                    </article>
                 {% endfor %}
-            </tbody>
-        </table>
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-
-            <h2>Total : {{ total|number_format(2, ',', ' ') }} €</h2>
-
-            <div class="d-flex align-items-center">
-
-                <form method="POST"
-                      action="{{ path('panier_vider') }}"
-                      onsubmit="return confirm('Voulez-vous vraiment vider votre panier ?');"
-                      class="mr-3">
-
-                    <input type="hidden"
-                           name="_token"
-                           value="{{ csrf_token('panier') }}">
-
-                    <button type="submit" class="btn-panier">
-                        Vider le panier
-                    </button>
-
+                <form method="post" action="{{ path('panier_vider') }}" onsubmit="return confirm('Voulez-vous vraiment vider votre panier ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                    <button class="btn btn-link p-0" type="submit">Vider le panier</button>
                 </form>
+            </section>
 
-                {% if app.user and not enCours %}
-                <form method="POST" data-turbo="false" action="{{ path('panier_acheter') }}">
-
-                    <input type="hidden"
-                           name="_token"
-                           value="{{ csrf_token('panier') }}">
-
-                    <button type="submit" class="btn-panier">
-                        Tout payer avec Stripe
-                    </button>
-
-                </form>
+            <section class="panier-panneau panier-recap" aria-labelledby="panier-total">
+                <h2 class="h4" id="panier-total">Récapitulatif</h2>
+                <p class="panier-total"><span>Total</span><strong>{{ total|number_format(2, ',', ' ') }} €</strong></p>
+                {% if not enCours %}
+                    {% if app.user %}
+                        <form method="post" data-turbo="false" action="{{ path('panier_acheter') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                            <button type="submit" class="btn btn-primary btn-block">Payer le panier</button>
+                        </form>
+                        <p class="text-muted small mt-2 mb-0">Stripe en mode test. Aucun débit réel.</p>
+                    {% else %}
+                        <a class="btn btn-primary btn-block" href="{{ path('app_login', {_target_path: path('panier')}) }}">Se connecter pour payer</a>
+                    {% endif %}
                 {% endif %}
-
-            </div>
-
+            </section>
         </div>
-
     {% endif %}
-
-    <a href="{{ path('catalogue') }}">Découvrir le catalogue</a>
-
 </main>
 {% endblock %}

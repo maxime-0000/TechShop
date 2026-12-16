@@ -137,7 +137,8 @@ class CatalogueController extends AbstractController
         }
 
         return $this->render('catalogue/detail.html.twig', [
-            'produit' => $produit
+            'produit' => $produit,
+            'similaires' => $this->produitRepository->findProduitsSimilaires($produit),
         ]);
     }
 }
