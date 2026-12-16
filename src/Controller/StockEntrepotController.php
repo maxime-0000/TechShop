@@ -14,7 +14,7 @@ final class StockEntrepotController extends AbstractController
     #[IsGranted('ROLE_RESPONSABLE_ENTREPOT')]
     public function __invoke(ReapprovisionnementService $reapprovisionnement): Response
     {
-        return $this->render('reapprovisionnement/stock_entrepot.html.twig', [
+        return $this->render('stock_entrepot.html.twig', [
             'produits' => $reapprovisionnement->stockEntrepot(),
         ]);
     }
