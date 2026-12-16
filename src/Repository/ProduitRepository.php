@@ -27,6 +27,25 @@ class ProduitRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /** @return list<Produit> */
+    public function findProduitsSimilaires(Produit $produit): array
+    {
+        if (null === $produit->getCategorie()) {
+            return [];
+        }
+
+        return $this->createQueryBuilder('p')
+            ->where('p.categorie = :categorie')
+            ->andWhere('p.id <> :produit')
+            ->andWhere('p.quantite > 0')
+            ->setParameter('categorie', $produit->getCategorie())
+            ->setParameter('produit', $produit->getId())
+            ->orderBy('p.id', 'DESC')
+            ->setMaxResults(4)
+            ->getQuery()
+            ->getResult();
+    }
+
     // src/Repository/StatistiqueRepository.php
     public function searchByNom(?string $term): array
     {
@@ -79,7 +98,7 @@ class ProduitRepository extends ServiceEntityRepository
     }
 
     if ($enStock) {
-        $qb->andWhere('p.stock > 0');
+        $qb->andWhere('p.quantite > 0');
     }
 
     match ($tri) {

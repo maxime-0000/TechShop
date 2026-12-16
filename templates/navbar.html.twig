@@ -30,19 +30,21 @@
                 
                 <nav class="navbar">                              
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('catalogue') }}">
+                    <a class="nav-link{{ route in ['catalogue', 'produit_detail'] ? ' active' : '' }}" href="{{ path('catalogue') }}"{% if route == 'catalogue' %} aria-current="page"{% endif %}>
                         Catalogue
                     </a>
                 </li>
                 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('panier') }}">
+                    {% set articles = app.session.get('panier', [])|length %}
+                    <a class="nav-link{{ route == 'panier' ? ' active' : '' }}" href="{{ path('panier') }}"{% if route == 'panier' %} aria-current="page"{% endif %}>
                         Panier
+                        {% if articles %}<span class="badge badge-light">{{ articles }}<span class="sr-only"> article(s)</span></span>{% endif %}
                     </a>
                 </li>
                 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('contact') }}">
+                    <a class="nav-link{{ route == 'contact' ? ' active' : '' }}" href="{{ path('contact') }}"{% if route == 'contact' %} aria-current="page"{% endif %}>
                         Contact
                     </a>
                 </li>
@@ -85,6 +87,11 @@
 
             <ul class="navbar-nav ml-auto">
 
+                {% if app.user %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ logout_path() }}">Déconnexion</a>
+                </li>
+                {% else %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_register') }}">
                         Inscription
@@ -97,6 +104,7 @@
                     </a>
                 </li>
 
+                {% endif %}
             </ul>
 
         </div>

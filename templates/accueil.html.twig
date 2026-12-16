@@ -36,8 +36,8 @@
                             La sélection TechShop
                         </p>
 
-                        <h2 class="display-4 font-weight-bold">
-                            {{ produit.nom }}
+                        <h2 class="display-4 font-weight-bold" title="{{ produit.nom }}" aria-label="{{ produit.nom }}">
+                            {{ produit.nom|nom_produit_court }}
                         </h2>
 
                         <p class="carousel-description lead">
@@ -187,22 +187,7 @@
             </header>
             <div class="home-nouveautes">
                 {% for produit in nouveautes %}
-                    <article class="home-nouveaute">
-                        <a href="{{ path('produit_detail', {id: produit.id}) }}">
-                            <div class="home-nouveaute-visuel">
-                                {% if produit.imageUrl %}
-                                    <img src="{{ produit.imageUrl }}" alt="" loading="lazy" referrerpolicy="no-referrer">
-                                {% else %}
-                                    <span>Photo indisponible</span>
-                                {% endif %}
-                            </div>
-                            <h3>{{ produit.nom }}</h3>
-                            <p class="carte-prix">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
-                            <span class="carte-stock" data-out-of-stock="{{ produit.quantite <= 0 ? 'true' : 'false' }}">
-                                {{ produit.quantite > 0 ? 'En stock' : 'Rupture de stock' }}
-                            </span>
-                        </a>
-                    </article>
+                    {% include 'carte_produit_compacte.html.twig' with {produit: produit} only %}
                 {% endfor %}
             </div>
         </section>

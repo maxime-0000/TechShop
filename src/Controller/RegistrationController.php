@@ -33,7 +33,9 @@ class RegistrationController extends AbstractController
 
             // do anything else you need here, like send an email
 
-            return $this->redirectToRoute('accueil');
+            $this->addFlash('inscription', 'Compte créé. Vous pouvez maintenant vous connecter.');
+
+            return $this->redirectToRoute('app_login', status: Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('registration/register.html.twig', [

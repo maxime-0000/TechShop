@@ -35,6 +35,7 @@
         {% for message in messages %}
             <div class="alert alert-{{ type }}" role="alert">
                 {{ message }}
+                {% if type == 'success' %}<a class="alert-link ml-2" href="{{ path('panier') }}">Voir le panier</a>{% endif %}
             </div>
         {% endfor %}
     {% endfor %}
@@ -280,8 +281,8 @@
                         </span>
 
                         <h3>
-                            <a href="{{ path('produit_detail', {id: produit.id}) }}">
-                                {{ produit.nom }}
+                            <a href="{{ path('produit_detail', {id: produit.id}) }}" title="{{ produit.nom }}" aria-label="{{ produit.nom }}">
+                                {{ produit.nom|nom_produit_court }}
                             </a>
                         </h3>
 
@@ -327,6 +328,9 @@
                                         name="_token"
                                         value="{{ csrf_token('panier') }}"
                                     >
+                                    {% for cle, valeur in filtres|merge({categorie: categorieActive ? categorieActive.id : 0}) %}
+                                        <input type="hidden" name="filtres[{{ cle }}]" value="{{ valeur }}">
+                                    {% endfor %}
 
                                     <button class="btn-panier" type="submit">
                                         Ajouter au panier
