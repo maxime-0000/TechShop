@@ -85,8 +85,8 @@
 
                                 {% endif %}
 
-                                <a href="{{ path('produit_detail', {id: produit.id}) }}">
-                                    {{ produit.nom }}
+                                <a href="{{ path('produit_detail', {id: produit.id}) }}" title="{{ produit.nom }}" aria-label="{{ produit.nom }}">
+                                    {{ produit.nom|nom_produit_court }}
                                 </a>
 
                             </th>

@@ -1,38 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion{% endblock %}
 
 {% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
-
+<main class="compte-page container py-5">
+    <section class="panier-panneau" aria-labelledby="titre-connexion">
+        <h1 class="h2 mb-4" id="titre-connexion">Connexion</h1>
+        {% for message in app.flashes('inscription') %}
+            <div class="alert alert-success" role="status">{{ message }}</div>
+        {% endfor %}
         {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
-            </div>
+            <p>Vous êtes connecté avec l’adresse {{ app.user.userIdentifier }}.</p>
+            <a class="btn btn-outline-primary" href="{{ logout_path() }}">Se déconnecter</a>
+        {% else %}
+            {% if error %}
+                <div class="alert alert-danger" role="alert">La connexion a échoué. Vérifiez votre adresse e-mail et votre mot de passe.</div>
+            {% endif %}
+            <form method="post">
+                <div class="form-group">
+                    <label for="username">Adresse e-mail</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+                </div>
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+            </form>
+            <p class="mt-3 mb-0">Première visite ? <a href="{{ path('app_register') }}">Créer un compte</a></p>
         {% endif %}
-
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Email</label>
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
-
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
-            </div>
-        #}
-
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
+    </section>
+</main>
 {% endblock %}

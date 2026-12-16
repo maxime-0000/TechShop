@@ -6,6 +6,15 @@
 <main class="catalogue fiche-produit">
     <a class="fiche-produit-retour" href="{{ path('catalogue') }}"><span aria-hidden="true">←</span> Retour au catalogue</a>
 
+    {% for type, messages in app.flashes(['success', 'warning']) %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}" role="status">
+                {{ message }}
+                {% if type == 'success' %}<a class="alert-link ml-2" href="{{ path('panier') }}">Voir le panier</a>{% endif %}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
     <article class="produit-detail" aria-labelledby="produit-nom">
         <div class="fiche-produit-visuel">
             {% if produit.imageUrl %}
@@ -28,6 +37,7 @@
             {% if produit.quantite > 0 %}
                 <form method="post" action="{{ path('panier_ajouter', {id: produit.id}) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('panier') }}">
+                    <input type="hidden" name="origine" value="fiche">
                     <button class="btn-panier" type="submit">Ajouter au panier</button>
                 </form>
             {% endif %}
@@ -43,11 +53,25 @@
                         <div><dt>Marque</dt><dd>{{ produit.marque.nom }}</dd></div>
                     {% endif %}
                     {% if produit.categorie %}
-                        <div><dt>Catégorie</dt><dd>{{ produit.categorie.nom }}</dd></div>
+                        <div><dt>Catégorie</dt><dd><a href="{{ path('catalogue', {categorie: produit.categorie.id}) }}">{{ produit.categorie.nom }}</a></dd></div>
                     {% endif %}
                 </dl>
             {% endif %}
         </div>
     </article>
+
+    {% if similaires %}
+        <section class="home-section mt-5 mb-0" aria-labelledby="produits-similaires">
+            <header class="home-section-header">
+                <h2 id="produits-similaires">Dans la même catégorie</h2>
+                <a href="{{ path('catalogue', {categorie: produit.categorie.id}) }}">Voir la catégorie <span aria-hidden="true">→</span></a>
+            </header>
+            <div class="home-nouveautes">
+                {% for article in similaires %}
+                    {% include 'carte_produit_compacte.html.twig' with {produit: article} only %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 </main>
 {% endblock %}
