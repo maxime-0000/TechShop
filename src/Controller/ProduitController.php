@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Produit;
 use App\Form\ProduitType;
 use App\Repository\ProduitRepository;
+use App\Repository\CategorieRepository;
 use App\Service\ReapprovisionnementService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,17 +22,17 @@ use App\Form\RechercheType;
 Class ProduitController extends AbstractController
 {
     #[Route(name: 'app_produit_index', methods: ['GET'])]
-    public function index(ProduitRepository $produitRepository, Request $request): Response
+    public function index(Request $request, ProduitRepository $produitRepository, CategorieRepository $categorieRepository): Response
     {
-        $searchForm = $this->createForm(RechercheType::class);
-        $searchForm->handleRequest($request);
-
-        $term = $searchForm->get('q')->getData();
-        $produits = $term ? $produitRepository->searchByNom($term) : $produitRepository->findAll();
+        $recherche = trim($request->query->getString('q'));
+        $categorieId = $request->query->getInt('categorie', 0);
+        $categorieActive = $categorieId ? $categorieRepository->find($categorieId) : null;
 
         return $this->render('produit/index.html.twig', [
-            'produits' => $produits,
-            'search' => $searchForm->createView(),
+            'produits' => $produitRepository->rechercherProduits($recherche, $categorieActive?->getId()),
+            'categories' => $categorieRepository->findBy([], ['nom' => 'ASC']),
+            'categorieActive' => $categorieActive,
+            'recherche' => $recherche,
         ]);
     }
 
