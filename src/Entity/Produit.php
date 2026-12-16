@@ -34,6 +34,22 @@ class Produit
     #[ORM\ManyToOne(inversedBy: 'produits')]
     private ?Marque $marque = null;
 
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?Fournisseur $fournisseur = null;
+
+    public function getFournisseur(): ?Fournisseur
+    {
+        return $this->fournisseur;
+    }
+
+    public function setFournisseur(?Fournisseur $fournisseur): static
+    {
+        $this->fournisseur = $fournisseur;
+
+        return $this;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

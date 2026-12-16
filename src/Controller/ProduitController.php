@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Produit;
 use App\Form\ProduitType;
 use App\Repository\ProduitRepository;
+use App\Service\ReapprovisionnementService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -63,8 +64,13 @@ Class ProduitController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_produit_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Produit $produit, EntityManagerInterface $entityManager): Response
-    {
+    #[IsGranted('ROLE_ADMIN')]
+    public function edit(
+        Request $request,
+        Produit $produit,
+        EntityManagerInterface $entityManager,
+        ReapprovisionnementService $reapprovisionnement,
+    ): Response {
         $form = $this->createForm(ProduitType::class, $produit);
         $form->handleRequest($request);
 
@@ -74,9 +80,13 @@ Class ProduitController extends AbstractController
             return $this->redirectToRoute('app_produit_index', [], Response::HTTP_SEE_OTHER);
         }
 
+        $historique = $reapprovisionnement->historiqueProduit($produit->getId());
+
         return $this->render('produit/edit.html.twig', [
             'produit' => $produit,
             'form' => $form,
+            'historiqueReapprovisionnement' => $historique,
+            'quantiteCommandee' => array_sum(array_column($historique, 'quantite')),
         ]);
     }
 

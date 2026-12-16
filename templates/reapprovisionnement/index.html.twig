@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réapprovisionnement | TechShop{% endblock %}
+
+{% block body %}
+<main class="container py-4">
+    <h1>Réapprovisionnement</h1>
+    <p>Indiquez les quantités à commander. Une commande interne sera enregistrée pour chaque fournisseur.</p>
+
+    {% for message in app.flashes('succes_reapprovisionnement') %}
+        <div class="alert alert-success" role="status">{{ message }}</div>
+    {% endfor %}
+
+    <section class="card bg-light text-dark mb-4" aria-labelledby="commande-titre">
+        <div class="card-body">
+            <h2 class="h4" id="commande-titre">Nouvelle commande</h2>
+            {{ form_start(form) }}
+            {{ form_errors(form) }}
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th scope="col">Produit</th>
+                            <th scope="col">Fournisseur</th>
+                            <th scope="col">Stock actuel</th>
+                            <th scope="col">Quantité à commander</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produit in produits %}
+                            <tr>
+                                <th scope="row">{{ produit.nom }}</th>
+                                <td>{{ produit.fournisseur ? produit.fournisseur.libelle : 'À attribuer' }}</td>
+                                <td>{{ produit.quantite }}</td>
+                                <td>
+                                    {% if produit.fournisseur %}
+                                        {% set champ = attribute(form, 'produit_' ~ produit.id) %}
+                                        {{ form_label(champ, null, {label_attr: {class: 'sr-only'}}) }}
+                                        {{ form_widget(champ) }}
+                                        {{ form_errors(champ) }}
+                                    {% else %}
+                                        <span class="text-muted">Fournisseur requis</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4">Aucun produit au catalogue.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if produits|filter(produit => produit.fournisseur)|length %}
+                <button class="btn btn-primary" type="submit">Enregistrer les commandes</button>
+            {% endif %}
+            {{ form_end(form) }}
+        </div>
+    </section>
+
+    <section class="card bg-light text-dark" aria-labelledby="historique-titre">
+        <div class="card-body">
+            <h2 class="h4" id="historique-titre">Dernières commandes</h2>
+            {% for commande in commandes %}
+                <details class="border-top py-2">
+                    <summary>N° {{ commande.id }} · {{ commande.fournisseur.libelle }} · {{ commande.creeLe|date('d/m/Y à H:i') }}</summary>
+                    <ul class="mb-1">
+                        {% for ligne in commande.lignes %}
+                            <li>{{ ligne.nom }} × {{ ligne.quantite }}</li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% else %}
+                <p class="mb-0">Aucune commande enregistrée.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

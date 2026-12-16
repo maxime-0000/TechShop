@@ -16,6 +16,37 @@
             {{ include('produit/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
         </div>
 
+        <section class="stats-panel mt-3" aria-labelledby="historique-reapprovisionnement">
+            <h2 class="stats-panel-title" id="historique-reapprovisionnement">Réapprovisionnement</h2>
+            <p class="stats-text">Total commandé auprès des fournisseurs : <strong>{{ quantiteCommandee }} unité(s)</strong>.</p>
+            {% if historiqueReapprovisionnement %}
+                <div class="stats-table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Commande</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Fournisseur</th>
+                                <th scope="col">Quantité commandée</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ligne in historiqueReapprovisionnement %}
+                                <tr>
+                                    <td>N° {{ ligne.commande }}</td>
+                                    <td>{{ ligne.date|date('d/m/Y à H:i') }}</td>
+                                    <td>{{ ligne.fournisseur }}</td>
+                                    <td>{{ ligne.quantite }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="stats-text">Aucun réapprovisionnement commandé pour ce produit.</p>
+            {% endif %}
+        </section>
+
         <div class="stats-panel stats-danger">
             <div>
                 <h2 class="stats-panel-title">Supprimer ce produit</h2>
