@@ -1598,6 +1598,8 @@ body {
 
 /* Pastille d'état */
 .stats-pill {
+    display: inline-block;
+    white-space: nowrap;
     padding: 3px 12px;
     border: 1px solid currentColor;
     border-radius: 999px;

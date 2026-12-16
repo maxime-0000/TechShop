@@ -41,7 +41,7 @@ final class ReapprovisionnementController extends AbstractController
             $form->addError(new FormError('Indiquez une quantité pour au moins un produit.'));
         }
 
-        return $this->render('reapprovisionnement/index.html.twig', [
+        return $this->render('reapprovisionnement.html.twig', [
             'produits' => $catalogue,
             'form' => $form,
             'commandes' => $entityManager->getRepository(CommandeReapprovisionnement::class)->findBy([], ['id' => 'DESC'], 20),
