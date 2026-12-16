@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock Entrepot | TechShop{% endblock %}
+
+{% block body %}
+    <main class="stats">
+        <header class="stats-head">
+            <div>
+                <h1 class="stats-title">Stock Entrepot</h1>
+                <p class="stats-sub">Quantités enregistrées en réapprovisionnement, hors du stock en vente.</p>
+            </div>
+        </header>
+
+        <div class="stats-panel">
+            {% if produits %}
+                <div class="stats-table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Produit</th>
+                                <th scope="col">Référence</th>
+                                <th scope="col" class="num">Unités commandées</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for produit in produits %}
+                                <tr>
+                                    <th scope="row">{{ produit.nom }}</th>
+                                    <td>{{ produit.id }}</td>
+                                    <td class="num">{{ produit.quantite }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="stats-text mb-0">Aucun produit commandé en réapprovisionnement.</p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}

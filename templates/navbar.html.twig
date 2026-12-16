@@ -65,6 +65,9 @@
 
                 {% if is_granted('ROLE_RESPONSABLE_ENTREPOT') %}
                 <li class="nav-item">
+                    <a class="nav-link{{ route == 'app_stock_entrepot' ? ' active' : '' }}" href="{{ path('app_stock_entrepot') }}"{% if route == 'app_stock_entrepot' %} aria-current="page"{% endif %}>Stock Entrepot</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link{{ route == 'app_reapprovisionnement' ? ' active' : '' }}" href="{{ path('app_reapprovisionnement') }}"{% if route == 'app_reapprovisionnement' %} aria-current="page"{% endif %}>Réapprovisionnement</a>
                 </li>
                 {% endif %}

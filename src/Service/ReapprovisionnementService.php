@@ -18,16 +18,8 @@ final readonly class ReapprovisionnementService
      */
     public function historiqueProduit(int $produitId): array
     {
-        $commandes = $this->entityManager->createQueryBuilder()
-            ->select('commande', 'fournisseur')
-            ->from(CommandeReapprovisionnement::class, 'commande')
-            ->join('commande.fournisseur', 'fournisseur')
-            ->orderBy('commande.id', 'DESC')
-            ->getQuery()
-            ->toIterable([], Query::HYDRATE_ARRAY);
-
         $historique = [];
-        foreach ($commandes as $commande) {
+        foreach ($this->commandesAvecFournisseurs() as $commande) {
             foreach ($commande['lignes'] as $ligne) {
                 if ($ligne['produitId'] !== $produitId) {
                     continue;
@@ -43,6 +35,35 @@ final readonly class ReapprovisionnementService
         }
 
         return $historique;
+    }
+
+    /** @return list<array{id: int, nom: string, quantite: int}> */
+    public function stockEntrepot(): array
+    {
+        $stock = [];
+
+        foreach ($this->commandesAvecFournisseurs() as $commande) {
+            foreach ($commande['lignes'] as $ligne) {
+                $id = $ligne['produitId'];
+                $stock[$id] ??= ['id' => $id, 'nom' => $ligne['nom'], 'quantite' => 0];
+                $stock[$id]['quantite'] += $ligne['quantite'];
+            }
+        }
+
+        usort($stock, static fn (array $a, array $b): int => strnatcasecmp($a['nom'], $b['nom']));
+
+        return $stock;
+    }
+
+    private function commandesAvecFournisseurs(): iterable
+    {
+        return $this->entityManager->createQueryBuilder()
+            ->select('commande', 'fournisseur')
+            ->from(CommandeReapprovisionnement::class, 'commande')
+            ->join('commande.fournisseur', 'fournisseur')
+            ->orderBy('commande.id', 'DESC')
+            ->getQuery()
+            ->toIterable([], Query::HYDRATE_ARRAY);
     }
 
     /** @param list<Produit> $produits */

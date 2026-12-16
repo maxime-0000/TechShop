@@ -20,7 +20,7 @@
                          data-carousel-slide
                          role="group"
                          aria-roledescription="diapositive"
-                         {% if not loop.first %}hidden{% endif %}
+                         {% if not loop.first %}inert aria-hidden="true"{% endif %}
                          aria-label="Diapositive {{ loop.index }} sur {{ produits|length }}">
 
                     <div class="carousel-copy">
