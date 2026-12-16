@@ -1,23 +1,21 @@
 <?php
 // src/Controller/LuckyController.php
 namespace App\Controller;
+use App\Repository\CategorieRepository;
 use App\Repository\ProduitRepository;
-use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 
 class LuckyController extends AbstractController
 {
-    public function __construct(private readonly ProduitRepository $produitRepository)
-    {
-    }
-
     #[Route('/', name: 'accueil')]
-    public function number(): Response
+    public function number(ProduitRepository $produits, CategorieRepository $categories): Response
     {
         return $this->render('accueil.html.twig', [
-            'produits' => $this->produitRepository->findBy([], ['nom' => 'ASC']),
+            'produits' => $produits->findProduitsVedettes(),
+            'nouveautes' => $produits->findBy([], ['id' => 'DESC'], 4),
+            'categories' => $categories->findBy([], ['nom' => 'ASC']),
         ]);
     }
 }
