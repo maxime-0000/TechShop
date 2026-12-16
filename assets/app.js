@@ -47,7 +47,7 @@ function initCarousel(carousel) {
 
         slides.forEach((slide, slideIndex) => {
             const isActive = slideIndex === currentIndex;
-            slide.hidden = !isActive;
+            slide.toggleAttribute("inert", !isActive);
             slide.classList.toggle("is-active", isActive);
             slide.setAttribute("aria-hidden", String(!isActive));
         });

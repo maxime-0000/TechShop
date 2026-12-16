@@ -34,7 +34,7 @@
                             {% for ligne in historiqueReapprovisionnement %}
                                 <tr>
                                     <td>N° {{ ligne.commande }}</td>
-                                    <td>{{ ligne.date|date('d/m/Y à H:i') }}</td>
+                                    <td>{{ ligne.date|date('d/m/Y à H:i', 'Europe/Paris') }}</td>
                                     <td>{{ ligne.fournisseur }}</td>
                                     <td>{{ ligne.quantite }}</td>
                                 </tr>

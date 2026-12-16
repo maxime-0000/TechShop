@@ -262,10 +262,12 @@ body {
 }
 
 .carousel-slides {
+    display: grid;
     width: 100%;
 }
 
 .carousel-slide {
+    grid-area: 1 / 1;
     position: relative;
     display: flex;
     align-items: center;
@@ -276,8 +278,8 @@ body {
     background: transparent;
 }
 
-.carousel-slide[hidden] {
-    display: none;
+.carousel-slide[aria-hidden="true"] {
+    visibility: hidden;
 }
 
 .carousel-copy {
@@ -424,6 +426,8 @@ body {
 }
 
 .carousel-product-image {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -603,6 +607,135 @@ body {
 
 .catalogue-intro {
     margin-bottom: 32px;
+}
+
+.fiche-produit {
+    max-width: 1240px;
+    padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px);
+}
+
+.fiche-produit-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--texte-secondaire);
+    font-weight: 600;
+}
+
+.fiche-produit-retour:hover {
+    color: var(--blanc);
+}
+
+.produit-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 24px;
+    background: #fff;
+    color: #172033;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.fiche-produit-visuel {
+    display: grid;
+    place-items: center;
+    margin: clamp(16px, 3vw, 32px);
+    aspect-ratio: 1;
+    align-self: start;
+    position: relative;
+    border: 1px solid #e6ecf5;
+    border-radius: 16px;
+    color: #5f687a;
+}
+
+.fiche-produit-visuel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: clamp(16px, 4vw, 48px);
+    object-fit: contain;
+}
+
+.fiche-produit-visuel p {
+    margin: 0;
+}
+
+.fiche-produit-infos {
+    padding: clamp(24px, 4vw, 56px);
+}
+
+.fiche-produit-infos h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.75rem, 3.5vw, 3rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.fiche-produit-achat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+}
+
+.fiche-produit-prix {
+    margin: 0;
+    color: var(--bleu-electrique);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 800;
+}
+
+.fiche-produit-description,
+.fiche-produit-meta {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #e6ecf5;
+}
+
+.fiche-produit-description h2 {
+    margin-bottom: 8px;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.fiche-produit-description p {
+    margin: 0;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.fiche-produit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+}
+
+.fiche-produit-meta dt {
+    color: #5f687a;
+    font-size: 0.875rem;
+}
+
+.fiche-produit-meta dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .produit-detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fiche-produit-visuel {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 0;
+    }
+
+    .fiche-produit-infos .btn-panier {
+        width: 100%;
+    }
 }
 
 .catalogue-intro h1 {

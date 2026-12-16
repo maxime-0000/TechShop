@@ -61,7 +61,7 @@
             <h2 class="h4" id="historique-titre">Dernières commandes</h2>
             {% for commande in commandes %}
                 <details class="border-top py-2">
-                    <summary>N° {{ commande.id }} · {{ commande.fournisseur.libelle }} · {{ commande.creeLe|date('d/m/Y à H:i') }}</summary>
+                    <summary>N° {{ commande.id }} · {{ commande.fournisseur.libelle }} · {{ commande.creeLe|date('d/m/Y à H:i', 'Europe/Paris') }}</summary>
                     <ul class="mb-1">
                         {% for ligne in commande.lignes %}
                             <li>{{ ligne.nom }} × {{ ligne.quantite }}</li>
