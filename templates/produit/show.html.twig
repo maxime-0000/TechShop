@@ -13,9 +13,11 @@
                 <h1 class="stats-title">{{ produit.nom }}</h1>
                 <p class="stats-sub"><span class="stats-pill" data-state="{{ etat }}">{{ libelle }}</span> Référence n° {{ produit.id }}</p>
             </div>
-            <div class="stats-actions">
-                <a class="stats-btn" href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
-            </div>
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="stats-actions">
+                    <a class="stats-btn" href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
+                </div>
+            {% endif %}
         </header>
 
         <div class="stats-kpis">

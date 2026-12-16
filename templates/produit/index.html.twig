@@ -58,7 +58,9 @@
                             </td>
                             <td class="num">{{ (produit.quantite * produit.prix)|number_format(2, ',', ' ') }} €</td>
                             <td class="actions">
-                                <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
+                                {% endif %}
                             </td>
                         </tr>
                     {% endfor %}

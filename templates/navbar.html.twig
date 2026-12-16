@@ -63,6 +63,12 @@
                 {% endif %}
                 {% endif %}
 
+                {% if is_granted('ROLE_RESPONSABLE_ENTREPOT') %}
+                <li class="nav-item">
+                    <a class="nav-link{{ route == 'app_reapprovisionnement' ? ' active' : '' }}" href="{{ path('app_reapprovisionnement') }}"{% if route == 'app_reapprovisionnement' %} aria-current="page"{% endif %}>Réapprovisionnement</a>
+                </li>
+                {% endif %}
+
                 {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_RESPONSABLE_ENTREPOT') %}
                 {% if route != 'app_statistique_index' %}
                 <li class="nav-item">
