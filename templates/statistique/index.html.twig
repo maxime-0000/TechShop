@@ -7,9 +7,28 @@
     <header class="stats-head">
         <div>
             <h1 class="stats-title">Statistiques</h1>
-            <p class="stats-sub">État des stocks de la boutique</p>
+            <p class="stats-sub">État des stocks{{ categorieActive ? ' — ' ~ categorieActive.nom : ' de la boutique' }}</p>
         </div>
     </header>
+
+    {# Filtre par catégorie #}
+    <nav class="catalogue-categories" aria-label="Catégories de produits">
+        <a
+            href="{{ path('app_statistique_index', {q: recherche}) }}"
+            class="categorie-btn {{ categorieActive is null ? 'active' : '' }}"
+        >
+            Tous les produits
+        </a>
+
+        {% for categorie in categories %}
+            <a
+                href="{{ path('app_statistique_index', {categorie: categorie.id, q: recherche}) }}"
+                class="categorie-btn {{ categorieActive and categorieActive.id == categorie.id ? 'active' : '' }}"
+            >
+                {{ categorie.nom }}
+            </a>
+        {% endfor %}
+    </nav>
 
     {# Chiffres clés #}
     <div class="stats-kpis">
@@ -53,6 +72,9 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
+            {% if categorieActive %}
+                <input type="hidden" name="categorie" value="{{ categorieActive.id }}">
+            {% endif %}
             <input type="search" name="q" value="{{ recherche }}" class="search-input" placeholder="Rechercher par nom..." aria-label="Rechercher un produit par nom">
             <button type="submit" class="search-btn">Rechercher</button>
         </form>
