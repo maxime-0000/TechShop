@@ -7,7 +7,15 @@ import "./stimulus_bootstrap.js";
  */
 import "./styles/app.css";
 
-document.querySelectorAll("[data-product-carousel]").forEach((carousel) => {
+// Fonctions de nettoyage des carrousels actuellement actifs
+const carouselCleanups = [];
+
+function initCarousel(carousel) {
+    // Déjà initialisé : on ne branche pas deux fois les écouteurs
+    if (carousel.dataset.carouselReady) {
+        return;
+    }
+
     const slides = [...carousel.querySelectorAll("[data-carousel-slide]")];
     const previousButton = carousel.querySelector("[data-carousel-previous]");
     const nextButton = carousel.querySelector("[data-carousel-next]");
@@ -21,11 +29,18 @@ document.querySelectorAll("[data-product-carousel]").forEach((carousel) => {
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
     ).matches;
+
+    // Permet de retirer d'un coup tous les écouteurs de ce carrousel
+    const controller = new AbortController();
+    const { signal } = controller;
+
     let currentIndex = 0;
     let isPaused = prefersReducedMotion;
     let isHovering = false;
     let isFocused = false;
     let autoplayTimer;
+
+    carousel.dataset.carouselReady = "true";
 
     const showSlide = (index) => {
         currentIndex = (index + slides.length) % slides.length;
@@ -45,29 +60,28 @@ document.querySelectorAll("[data-product-carousel]").forEach((carousel) => {
         autoplayTimer = undefined;
     };
 
+    const destroy = () => {
+        stopAutoplay();
+        controller.abort();
+        delete carousel.dataset.carouselReady;
+    };
+
     const startAutoplay = () => {
         stopAutoplay();
 
         if (!isPaused && !isHovering && !isFocused && !document.hidden) {
-            autoplayTimer = window.setInterval(
-                () => showSlide(currentIndex + 1),
-                5000,
-            );
+            autoplayTimer = window.setInterval(() => {
+                // La page a changé (Turbo) : ce carrousel n'existe plus
+                if (!carousel.isConnected) {
+                    destroy();
+                    return;
+                }
+                showSlide(currentIndex + 1);
+            }, 5000);
         }
     };
 
-    previousButton.addEventListener("click", () => {
-        showSlide(currentIndex - 1);
-        startAutoplay();
-    });
-
-    nextButton.addEventListener("click", () => {
-        showSlide(currentIndex + 1);
-        startAutoplay();
-    });
-
-    toggleButton.addEventListener("click", () => {
-        isPaused = !isPaused;
+    const updateToggle = () => {
         toggleButton.setAttribute("aria-pressed", String(isPaused));
         toggleButton.setAttribute(
             "aria-label",
@@ -76,34 +90,101 @@ document.querySelectorAll("[data-product-carousel]").forEach((carousel) => {
                 : "Mettre le carrousel en pause",
         );
         toggleIcon.textContent = isPaused ? "▶" : "Ⅱ";
-        startAutoplay();
-    });
+    };
 
-    carousel.addEventListener("mouseenter", () => {
-        isHovering = true;
-        stopAutoplay();
-    });
-    carousel.addEventListener("mouseleave", () => {
-        isHovering = false;
-        startAutoplay();
-    });
-    carousel.addEventListener("focusin", () => {
-        isFocused = true;
-        stopAutoplay();
-    });
-    carousel.addEventListener("focusout", (event) => {
-        if (!carousel.contains(event.relatedTarget)) {
-            isFocused = false;
+    previousButton.addEventListener(
+        "click",
+        () => {
+            showSlide(currentIndex - 1);
             startAutoplay();
-        }
-    });
-    document.addEventListener("visibilitychange", startAutoplay);
+        },
+        { signal },
+    );
+
+    nextButton.addEventListener(
+        "click",
+        () => {
+            showSlide(currentIndex + 1);
+            startAutoplay();
+        },
+        { signal },
+    );
+
+    toggleButton.addEventListener(
+        "click",
+        () => {
+            isPaused = !isPaused;
+            updateToggle();
+            startAutoplay();
+        },
+        { signal },
+    );
+
+    carousel.addEventListener(
+        "mouseenter",
+        () => {
+            isHovering = true;
+            stopAutoplay();
+        },
+        { signal },
+    );
+    carousel.addEventListener(
+        "mouseleave",
+        () => {
+            isHovering = false;
+            startAutoplay();
+        },
+        { signal },
+    );
+    carousel.addEventListener(
+        "focusin",
+        () => {
+            isFocused = true;
+            stopAutoplay();
+        },
+        { signal },
+    );
+    carousel.addEventListener(
+        "focusout",
+        (event) => {
+            if (!carousel.contains(event.relatedTarget)) {
+                isFocused = false;
+                startAutoplay();
+            }
+        },
+        { signal },
+    );
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (!carousel.isConnected) {
+                destroy();
+                return;
+            }
+            startAutoplay();
+        },
+        { signal },
+    );
 
     showSlide(0);
-    if (isPaused) {
-        toggleButton.setAttribute("aria-pressed", "true");
-        toggleButton.setAttribute("aria-label", "Reprendre le carrousel");
-        toggleIcon.textContent = "▶";
-    }
+    updateToggle(); // remet l'état du bouton pause à jour (utile si la page vient du cache Turbo)
     startAutoplay();
-});
+
+    carouselCleanups.push(destroy);
+}
+
+function initCarousels() {
+    document.querySelectorAll("[data-product-carousel]").forEach(initCarousel);
+}
+
+// Avant que Turbo mette la page en cache : on retire écouteurs et minuteurs
+function destroyCarousels() {
+    carouselCleanups.splice(0).forEach((destroy) => destroy());
+}
+
+// Premier chargement de la page
+initCarousels();
+
+// Chaque navigation Turbo (aller sur une autre page puis revenir à l'accueil)
+document.addEventListener("turbo:load", initCarousels);
+document.addEventListener("turbo:before-cache", destroyCarousels);
