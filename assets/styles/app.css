@@ -103,18 +103,294 @@ body {
     color: #8e2f2f;
 }
 
-.contact {
-    width: min(100% - 32px, 820px);
-    margin: 48px auto 72px;
-}
-
-.contact-intro {
-    margin-bottom: 28px;
+/* Contact et réapprovisionnement : styles limités aux deux pages. */
+:is(main.contact, main:has(> [aria-labelledby="commande-titre"])) {
+    --low: #ffb84d;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 72px !important; /* remplace py-4 de Bootstrap */
+    color: var(--blanc);
+    overflow-wrap: anywhere;
 }
 
 .contact-intro h1,
-.contact-form-section h2 {
+main:has(> [aria-labelledby="commande-titre"]) > h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.contact-intro p,
+main:has(> [aria-labelledby="commande-titre"]) > p {
+    margin: 8px 0 0;
+    color: var(--texte-secondaire);
+}
+
+.contact-intro,
+main:has(> [aria-labelledby="commande-titre"]) > p {
+    margin-bottom: 28px;
+}
+
+.contact-intro a,
+[aria-labelledby="historique-titre"] summary {
+    color: var(--bleu-lumineux);
+}
+
+.contact-form-section,
+main:has(> [aria-labelledby="commande-titre"]) > .card {
+    padding: 24px 26px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background: rgba(8, 14, 101, 0.28) !important;
+    color: var(--blanc) !important;
+}
+
+main:has(> [aria-labelledby="commande-titre"]) .card-body {
+    padding: 0;
+    min-width: 0;
+}
+
+.contact-form-section h2,
+#commande-titre,
+#historique-titre {
+    margin: 0 0 16px;
+    color: var(--texte-secondaire);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.contact-form > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.contact-form > .contact-form-field:has([name$="[email]"], [name$="[produit]"]) {
+    grid-column: auto;
+}
+
+.contact-form-field > label,
+.contact-form-field legend {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--texte-secondaire);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.contact-form-field small {
+    display: block;
+    margin-top: 6px;
+    color: var(--texte-secondaire);
+}
+
+.contact-form ul,
+[aria-labelledby="commande-titre"] form ul {
+    color: #ff9999;
+    margin: 6px 0;
+    padding-left: 18px;
+}
+
+.contact-alert,
+main:has(> [aria-labelledby="commande-titre"]) .alert-success {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    background: rgba(8, 14, 101, 0.28);
+    color: #3ddc97;
+}
+
+.contact-alert-error {
+    color: #ff9999;
+}
+
+:is(.contact-form, [aria-labelledby="commande-titre"]) .form-control {
+    height: auto;
+    padding: 11px 14px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: rgba(5, 8, 61, 0.7);
     color: var(--blanc);
+    color-scheme: dark;
+}
+
+:is(.contact-form, [aria-labelledby="commande-titre"]) .form-control::placeholder {
+    color: #a7bcd9;
+}
+
+.contact .contact-form select.form-control:not([multiple]) {
+    height: calc(1.5em + 24px);
+    padding-block: 0;
+}
+
+.contact select option {
+    color: var(--blanc);
+    background: var(--bleu-nuit);
+}
+
+:is(.contact, [aria-labelledby="commande-titre"]) .btn {
+    justify-self: start;
+    padding: 11px 24px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: linear-gradient(110deg, #009ee8, #3658f5);
+    color: var(--blanc);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: normal;
+}
+
+.contact-options .btn.btn-secondary {
+    background: transparent;
+    color: var(--bleu-lumineux);
+}
+
+:is(.contact, [aria-labelledby="commande-titre"]) .btn:hover,
+:is(.contact, [aria-labelledby="commande-titre"]) .form-control:focus {
+    border-color: var(--bleu-lumineux);
+    box-shadow: 0 0 0 3px rgba(57, 198, 239, 0.2);
+}
+
+[aria-labelledby="commande-titre"] .table {
+    table-layout: fixed;
+    color: var(--blanc);
+    font-variant-numeric: tabular-nums;
+}
+
+[aria-labelledby="commande-titre"] .table th:first-child {
+    width: 40%;
+}
+
+[aria-labelledby="commande-titre"] .table th:last-child {
+    width: 12rem;
+}
+
+[aria-labelledby="commande-titre"] form > button[type="submit"] {
+    position: sticky;
+    bottom: 12px;
+    z-index: 1;
+    box-shadow: 0 4px 16px rgba(5, 8, 61, 0.6);
+}
+
+[aria-labelledby="commande-titre"] .table :is(th, td) {
+    padding: 14px 16px;
+    border-color: var(--bordure);
+    vertical-align: middle;
+}
+
+[aria-labelledby="commande-titre"] .table th {
+    background: rgba(5, 8, 61, 0.6);
+    color: var(--texte-secondaire);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+[aria-labelledby="commande-titre"] tr > :nth-child(n+3) {
+    text-align: right;
+}
+
+[aria-labelledby="commande-titre"] input.form-control {
+    width: 8rem;
+    max-width: 100%;
+    margin-left: auto;
+    text-align: right;
+    scroll-margin-bottom: 5rem;
+}
+
+[aria-labelledby="commande-titre"] .text-muted {
+    color: var(--texte-secondaire) !important;
+}
+
+[aria-labelledby="historique-titre"] details {
+    border-color: var(--bordure) !important;
+}
+
+[aria-labelledby="historique-titre"] summary {
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    [aria-labelledby="commande-titre"] .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    [aria-labelledby="commande-titre"] .table,
+    [aria-labelledby="commande-titre"] tbody {
+        display: block;
+    }
+
+    [aria-labelledby="commande-titre"] tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        border-top: 1px solid var(--bordure);
+        padding: 10px 0;
+    }
+
+    [aria-labelledby="commande-titre"] .table tbody tr > * {
+        width: auto;
+        padding: 6px;
+        border: 0;
+        text-align: left;
+        background: transparent;
+    }
+
+    [aria-labelledby="commande-titre"] tr > :is(th, td:nth-child(2), td[colspan]) {
+        grid-column: 1 / -1;
+    }
+
+    [aria-labelledby="commande-titre"] td:nth-child(2)::before {
+        content: "Fournisseur · ";
+    }
+
+    [aria-labelledby="commande-titre"] td:nth-child(3)::before {
+        content: "Stock actuel";
+    }
+
+    [aria-labelledby="commande-titre"] td:nth-child(4):has(input)::before {
+        content: "À commander";
+    }
+
+    [aria-labelledby="commande-titre"] td:nth-child(n+3)::before {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--texte-secondaire);
+        font-size: 0.85rem;
+    }
+
+    [aria-labelledby="commande-titre"] input.form-control {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    :is(main.contact, main:has(> [aria-labelledby="commande-titre"])) {
+        padding: 28px 16px 56px !important;
+    }
+
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form-section,
+    main:has(> [aria-labelledby="commande-titre"]) > .card {
+        padding: 16px;
+    }
+
+    :is(.contact, [aria-labelledby="commande-titre"]) .btn {
+        width: 100%;
+    }
 }
 
 .contact-options {
@@ -141,9 +417,9 @@ body {
     opacity: 0;
 }
 
-.rating-option label {
+.contact .rating-option label {
     margin: 0;
-    color: #777f8d;
+    color: var(--texte-secondaire);
     font-size: 2rem;
     line-height: 1.2;
     cursor: pointer;
@@ -151,81 +427,22 @@ body {
 
 .rating-option:has(input:checked) label,
 .rating-option:has(~ .rating-option input:checked) label {
-    color: #ad6800;
+    color: var(--low);
 }
 
 .rating-options:has(.rating-option:hover) .rating-option label {
-    color: #777f8d;
+    color: var(--texte-secondaire);
 }
 
 .rating-options:has(.rating-option:hover) .rating-option:hover label,
 .rating-options:has(.rating-option:hover) .rating-option:has(~ .rating-option:hover) label {
-    color: #ad6800;
+    color: var(--low);
 }
 
 .rating-input:focus-visible + label {
-    outline: 2px solid #1025db;
+    outline: 2px solid var(--bleu-lumineux);
     outline-offset: 3px;
     border-radius: 3px;
-}
-
-.contact-intro p {
-    color: var(--texte-secondaire);
-}
-
-.contact-intro a {
-    color: var(--bleu-lumineux);
-}
-
-.contact-form-section {
-    padding: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.97);
-    color: #172033;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
-}
-
-.contact-form-section h2 {
-    margin-bottom: 24px;
-    color: #172033;
-}
-
-.contact-form-field {
-    margin-bottom: 20px;
-}
-
-.contact-form-field label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: 650;
-}
-
-.contact-form-field small {
-    display: block;
-    margin-top: 6px;
-    color: #5f687a;
-}
-
-.contact-form-field ul {
-    margin: 6px 0 0;
-    padding-left: 20px;
-    color: #a12622;
-}
-
-.contact-alert {
-    margin-bottom: 20px;
-    padding: 14px 18px;
-    border: 1px solid #a3d9b1;
-    border-radius: 8px;
-    background: #eaf7ed;
-    color: #205b2d;
-}
-
-.contact-alert-error {
-    border-color: #e3a6a3;
-    background: #fceeee;
-    color: #8e2f2f;
 }
 
 .product-carousel {
