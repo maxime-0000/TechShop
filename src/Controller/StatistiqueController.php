@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/statistique')]
-final class StatistiqueController extends AbstractController
+#[IsGranted('ROLE_ADMIN' or is_granted('ROLE_RESPONSABLE_ENTREPOT'))]
+class StatistiqueController extends AbstractController
 {
     // En dessous (ou égal) à ce nombre d'unités, le stock est considéré comme faible
     private const SEUIL_BAS = 5;
